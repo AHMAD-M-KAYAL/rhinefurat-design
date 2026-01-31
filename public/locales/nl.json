@@ -1,0 +1,228 @@
+{
+  "nav": {
+    "services": "Diensten",
+    "expertise": "Expertises",
+    "about": "Over ons",
+    "resources": "Resources",
+    "careers": "Werken bij RhineFurat",
+    "contact": "Contact",
+    "language": "Taal",
+    "servicesMenu": {
+      "el1": "el1",
+      "el2": "el2",
+      "el3": "el3"
+    },
+    "expertiseMenu": {
+      "el1": "el1",
+      "el2": "el2",
+      "el3": "el3"
+    },
+    "aboutMenu": {
+      "el1": "el1",
+      "el2": "el2",
+      "el3": "el3"
+    },
+    "resourcesMenu": {
+      "el1": "el1",
+      "el2": "el2",
+      "el3": "el3"
+    }
+  },
+  "footer": {
+    "aboutBody": "RhineFurat is een Nederlands IT-bedrijf met meer dan 150 medewerkers, opgericht in 2005. We focussen op langdurige samenwerking, stabiliteit, technologie en methodologie.",
+    "quickLinksTitle": "Quick Links",
+    "links": {
+      "services": "Developer inhuren",
+      "about": "Over ons",
+      "blog": "Blogs",
+      "contact": "Contact"
+    },
+    "contactTitle": "Contactgegevens",
+    "addressLine1": "aaa-aaa 68 b",
+    "addressLine2": "3812 PM Amersfoort",
+    "email": "info@rhinefurat.com",
+    "reviewsTitle": "Reviews",
+    "reviewGoogleTitle": "RhineFurat",
+    "reviewGoogleCount": "13 Google recensies",
+    "reviewClutchScore": "4.5",
+    "reviewClutchLabel": "Gebaseerd op 2 Clutch reviews",
+    "legalTerms": "Algemene Voorwaarden",
+    "legalDisclaimer": "Disclaimer",
+    "legalPrivacy": "Privacy",
+    "legalCookies": "Cookie Policy",
+    "copyright": "(c) rhinefurat.com 2025"
+  },
+  "languageLabel": "Taal",
+  "hero": {
+    "eyebrow": "RhineFurat",
+    "headlineStart": "RhineFurat",
+     "typedPhrases": [
+      "Talent- en recruitment specialisten voor ontwikkeling.",
+      "first",
+      "second"
+    ],
+    "subtitle": "Wij bouwen zorgvuldig geselecteerde teams die snel aansluiten en langdurig leveren.",
+    "MakeAppointment": "Plan een afspraak"
+   },
+  "contact": {
+    "title": "Denk je aan het inhuren van remote developers?",
+    "subtitle": "Laten we een meeting plannen!",
+    "alert": {
+      "title": "Er was een probleem met je inzending.",
+      "body": "Controleer de onderstaande velden."
+    },
+    "labels": {
+      "firstName": "Voornaam",
+      "lastName": "Achternaam",
+      "email": "E-mailadres",
+      "phone": "Telefoonnummer",
+      "message": "Hoe kunnen we je helpen?"
+    },
+    "businessNote": "Geef een zakelijk mailadres op. Gmail, Outlook of Hotmail accounts worden niet geaccepteerd.",
+    "cta": "Verstuur meeting verzoek",
+    "responseNote": "We reageren meestal binnen één werkdag.",
+    "profileName": "Lennaert Groen",
+    "profileRole": "Mede-eigenaar RhineFurat",
+    "profileQuote": "Ik vertel je graag meer over onze aanpak!",
+    "errors": {
+      "required": "Dit veld is verplicht.",
+      "emailInvalid": "Sorry, het ingevoerde e-mailadres komt niet in aanmerking voor dit formulier.",
+      "emailBusiness": "Gebruik een zakelijk e-mailadres."
+    }
+  },
+  "benefits": {
+    "eyebrow": "Voordelen",
+    "title": "Hoe we onze klanten helpen",
+    "items": {
+      "expertise": {
+        "title": "Diepe technische expertise",
+        "description": "Werk met senior engineers die je product modern en schaalbaar houden."
+      },
+      "speed": {
+        "title": "Sneller naar de markt",
+        "description": "Versnel delivery met direct inzetbare teams en bewezen processen."
+      },
+      "flexibility": {
+        "title": "Flexibel schalen",
+        "description": "Schaal snel op of af zonder momentum te verliezen."
+      },
+      "quality": {
+        "title": "Kwaliteit waarop je kunt rekenen",
+        "description": "Sterke engineering-praktijken zorgen voor stabiele releases."
+      },
+      "partnership": {
+        "title": "Partnerschap voor de lange termijn",
+        "description": "We investeren in je roadmap en ondersteunen groei na de oplevering."
+      }
+    }
+  },
+  "auth": {
+    "nav": {
+      "login": "Inloggen",
+      "signup": "Registreren",
+      "logout": "Uitloggen",
+      "loggingOut": "Bezig met uitloggen..."
+    },
+    "shell": {
+      "eyebrow": "RhineFurat Toegang",
+      "bullets": [
+        "Beveilig je workspace met een eenmalige verificatie.",
+        "Kies je rol en ga vol vertrouwen verder.",
+        "Tokens blijven lokaal en jij houdt de controle."
+      ]
+    },
+    "login": {
+      "title": "Welkom terug",
+      "subtitle": "Log in om verder te gaan naar je workspace.",
+      "fields": {
+        "email": {
+          "label": "E-mail",
+          "placeholder": "jij@voorbeeld.com"
+        },
+        "password": {
+          "label": "Wachtwoord",
+          "placeholder": "Voer je wachtwoord in"
+        }
+      },
+      "actions": {
+        "signIn": "Inloggen",
+        "signingIn": "Bezig met inloggen...",
+        "newHere": "Nieuw hier?",
+        "createAccount": "Account aanmaken"
+      },
+      "errors": {
+        "default": "Inloggen mislukt"
+      }
+    },
+    "register": {
+      "title": "Maak je account aan",
+      "subtitle": "Word lid van RhineFurat en verifieer je e-mail binnen enkele minuten.",
+      "fields": {
+        "email": {
+          "label": "E-mail",
+          "placeholder": "jij@voorbeeld.com"
+        },
+        "password": {
+          "label": "Wachtwoord",
+          "placeholder": "Maak een wachtwoord"
+        },
+        "phone": {
+          "label": "Telefoonnummer",
+          "placeholder": "+31 6 12345678"
+        },
+        "role": {
+          "label": "Rol"
+        }
+      },
+      "actions": {
+        "create": "Account aanmaken",
+        "creating": "Account aanmaken...",
+        "alreadyRegistered": "Al geregistreerd?",
+        "signIn": "Inloggen"
+      },
+      "errors": {
+        "default": "Registratie mislukt"
+      }
+    },
+    "roles": {
+      "company": "Bedrijf",
+      "partner": "Partner",
+      "developer": "Ontwikkelaar"
+    },
+    "verify": {
+      "title": "Verifieer je e-mail",
+      "subtitle": "Voer de OTP-code in die we je hebben gestuurd.",
+      "info": "We hebben een code gestuurd naar {email}.",
+      "missingEmail": "Registreer eerst.",
+      "fields": {
+        "otp": {
+          "label": "OTP-code",
+          "placeholder": "123456"
+        }
+      },
+      "actions": {
+        "verify": "Verifieer OTP",
+        "verifying": "Bezig met verifiëren...",
+        "needNewCode": "Nieuwe code nodig?",
+        "startOver": "Opnieuw beginnen"
+      },
+      "resend": {
+        "action": "OTP opnieuw versturen",
+        "sending": "OTP versturen...",
+        "success": "OTP opnieuw verstuurd. Controleer je inbox.",
+        "error": "OTP opnieuw versturen mislukt"
+      },
+      "errors": {
+        "default": "OTP-verificatie mislukt",
+        "missingEmail": "E-mail ontbreekt. Registreer opnieuw.",
+        "missingToken": "Toegangstoken ontbreekt"
+      }
+    },
+    "profile": {
+      "title": "Voltooi je profiel",
+      "notice": "Voltooi je profiel om verder te gaan.",
+      "placeholder": "Voeg hier je profielgegevens toe.",
+      "skip": "Nu overslaan"
+    }
+  }
+}

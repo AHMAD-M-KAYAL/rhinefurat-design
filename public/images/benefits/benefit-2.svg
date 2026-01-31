@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="Speed">
+  <defs>
+    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c7f9cc"/>
+      <stop offset="100%" stop-color="#86efac"/>
+    </linearGradient>
+  </defs>
+  <circle cx="80" cy="80" r="74" fill="url(#g2)"/>
+  <path
+    d="M80 36c18 4 34 20 38 38-12 6-24 10-38 10s-26-4-38-10c4-18 20-34 38-38z"
+    fill="#0b1030"
+  />
+  <circle cx="80" cy="66" r="8" fill="#f8fafc"/>
+  <path d="M58 94l-18 18 26-6z" fill="#0b1030"/>
+  <path d="M102 94l18 18-26-6z" fill="#0b1030"/>
+</svg>

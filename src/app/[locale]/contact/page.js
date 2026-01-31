@@ -1,0 +1,18 @@
+import ContactForm from "@/components/sections/ContactForm";
+import Footer from "@/components/layout/Footer";
+import Navbar from "@/components/navigation/Navbar";
+import { locales } from "@/lib/i18n/config";
+
+export function generateStaticParams() {
+  return locales.map((locale) => ({ locale }));
+}
+
+export default function ContactPage() {
+  return (
+    <>
+      <Navbar />
+      <ContactForm />
+      <Footer />
+    </>
+  );
+}

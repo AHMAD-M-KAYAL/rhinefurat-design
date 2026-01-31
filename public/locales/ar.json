@@ -1,0 +1,230 @@
+{
+  "nav": {
+    "services": "الخدمات",
+    "expertise": "التخصصات",
+    "about": "من نحن",
+    "resources": "الموارد",
+    "careers": "العمل في RhineFurat",
+    "contact": "تواصل معنا",
+    "language": "اللغة",
+    "servicesMenu": {
+      "el1": "el1",
+      "el2": "el2",
+      "el3": "el3"
+    },
+    "expertiseMenu": {
+      "el1": "el1",
+      "el2": "el2",
+      "el3": "el3"
+    },
+    "aboutMenu": {
+      "el1": "el1",
+      "el2": "el2",
+      "el3": "el3"
+    },
+    "resourcesMenu": {
+      "el1": "el1",
+      "el2": "el2",
+      "el3": "el3"
+    }
+  },
+  "footer": {
+    "aboutBody": "RhineFurat هي شركة تقنية معلومات هولندية تضم أكثر من 150 موظفًا، تأسست عام 2005. نركز على الشراكات طويلة الأمد والاستقرار والتقنية والمنهجية.",
+    "quickLinksTitle": "روابط سريعة",
+    "links": {
+      "services": "استئجار مطور",
+      "about": "من نحن",
+      "blog": "المدونات",
+      "contact": "تواصل معنا"
+    },
+    "contactTitle": "بيانات الاتصال",
+    "addressLine1": "aaa-aaaa 68 b",
+    "addressLine2": "3812 PM Amersfoort",
+    "email": "info@rhinefurat.com",
+    "reviewsTitle": "المراجعات",
+    "reviewGoogleTitle": "RhineFurat",
+    "reviewGoogleCount": "13 مراجعة على Google",
+    "reviewClutchScore": "4.5",
+    "reviewClutchLabel": "بناءً على مراجعتين على Clutch",
+    "legalTerms": "الشروط والأحكام",
+    "legalDisclaimer": "إخلاء المسؤولية",
+    "legalPrivacy": "الخصوصية",
+    "legalCookies": "سياسة ملفات الارتباط",
+    "copyright": "(c) rhinefurat.com 2025"
+  },
+  "languageLabel": "اللغة",
+  "hero": {
+    "eyebrow": "RhineFurat",
+        "headlineStart": "RhineFurat",
+
+
+      "typedPhrases": [
+     "خبراء استقطاب المواهب لبناء بجودة عالية" ,
+      "عبارة اولى ",
+      " عبارة ثانية"
+    ],
+    "subtitle": "نكوّن فرقًا مجرّبة تتكامل مع سير عملك وتبدأ الإنتاج فورًا.",
+    "MakeAppointment": "احجز موعدًا"
+   },
+  "contact": {
+    "title": "هل تفكر في توظيف مطورين عن بعد؟",
+    "subtitle": "دعنا نخطط لاجتماع!",
+    "alert": {
+      "title": "حدثت مشكلة في إرسال النموذج.",
+      "body": "يرجى التحقق من الحقول أدناه."
+    },
+    "labels": {
+      "firstName": "الاسم الأول",
+      "lastName": "اسم العائلة",
+      "email": "البريد الإلكتروني",
+      "phone": "رقم الهاتف",
+      "message": "كيف يمكننا مساعدتك؟"
+    },
+    "businessNote": "يرجى استخدام بريد عمل. لا نقبل حسابات Gmail أو Outlook أو Hotmail.",
+    "cta": "إرسال طلب اجتماع",
+    "responseNote": "نرد عادةً خلال يوم عمل واحد.",
+    "profileName": "Lennaert Groen",
+    "profileRole": "شريك مؤسس في RhineFurat",
+    "profileQuote": "يسعدني أن أخبرك المزيد عن نهجنا!",
+    "errors": {
+      "required": "هذا الحقل مطلوب.",
+      "emailInvalid": "عذرًا، عنوان البريد الإلكتروني المُدخل غير صالح لهذا النموذج.",
+      "emailBusiness": "يرجى استخدام بريد عمل."
+    }
+  },
+  "benefits": {
+    "eyebrow": "المزايا",
+    "title": "كيف نساعد عملاءنا",
+    "items": {
+      "expertise": {
+        "title": "خبرة تقنية عميقة",
+        "description": "اعمل مع مهندسين كبار يحافظون على منتجك حديثًا ومرنًا."
+      },
+      "speed": {
+        "title": "وصول أسرع إلى السوق",
+        "description": "سرّع التسليم عبر فرق جاهزة وأساليب عمل مجربة."
+      },
+      "flexibility": {
+        "title": "مرونة في توسيع الفريق",
+        "description": "قم بالتوسيع أو التقليص بسرعة دون فقدان الزخم."
+      },
+      "quality": {
+        "title": "جودة يمكنك الاعتماد عليها",
+        "description": "ممارسات هندسية قوية تحافظ على استقرار الإصدارات."
+      },
+      "partnership": {
+        "title": "شراكة طويلة الأمد",
+        "description": "نستثمر في خارطة طريقك وندعم نموك بعد التسليم."
+      }
+    }
+  },
+  "auth": {
+    "nav": {
+      "login": "تسجيل الدخول",
+      "signup": "إنشاء حساب",
+      "logout": "تسجيل الخروج",
+      "loggingOut": "جارٍ تسجيل الخروج..."
+    },
+    "shell": {
+      "eyebrow": "دخول RhineFurat",
+      "bullets": [
+        "أمّن مساحة عملك عبر تحقق لمرة واحدة.",
+        "اختر دورك وواصل بثقة.",
+        "الرموز تبقى محليًا وأنت تتحكم بها."
+      ]
+    },
+    "login": {
+      "title": "مرحبًا بعودتك",
+      "subtitle": "سجّل الدخول للمتابعة إلى مساحة عملك.",
+      "fields": {
+        "email": {
+          "label": "البريد الإلكتروني",
+          "placeholder": "you@example.com"
+        },
+        "password": {
+          "label": "كلمة المرور",
+          "placeholder": "أدخل كلمة المرور"
+        }
+      },
+      "actions": {
+        "signIn": "تسجيل الدخول",
+        "signingIn": "جارٍ تسجيل الدخول...",
+        "newHere": "جديد هنا؟",
+        "createAccount": "إنشاء حساب"
+      },
+      "errors": {
+        "default": "فشل تسجيل الدخول"
+      }
+    },
+    "register": {
+      "title": "أنشئ حسابك",
+      "subtitle": "انضم إلى RhineFurat وتحقق من بريدك خلال دقائق.",
+      "fields": {
+        "email": {
+          "label": "البريد الإلكتروني",
+          "placeholder": "you@example.com"
+        },
+        "password": {
+          "label": "كلمة المرور",
+          "placeholder": "أنشئ كلمة مرور"
+        },
+        "phone": {
+          "label": "رقم الهاتف",
+          "placeholder": "+31 6 12345678"
+        },
+        "role": {
+          "label": "الدور"
+        }
+      },
+      "actions": {
+        "create": "إنشاء حساب",
+        "creating": "جارٍ إنشاء الحساب...",
+        "alreadyRegistered": "لديك حساب؟",
+        "signIn": "تسجيل الدخول"
+      },
+      "errors": {
+        "default": "فشل التسجيل"
+      }
+    },
+    "roles": {
+      "company": "شركة",
+      "partner": "شريك",
+      "developer": "مطور"
+    },
+    "verify": {
+      "title": "تحقق من بريدك",
+      "subtitle": "أدخل رمز الـOTP الذي أرسلناه إلى بريدك.",
+      "info": "أرسلنا رمزًا إلى {email}.",
+      "missingEmail": "يرجى التسجيل أولاً.",
+      "fields": {
+        "otp": {
+          "label": "رمز OTP",
+          "placeholder": "123456"
+        }
+      },
+      "actions": {
+        "verify": "تحقق من OTP",
+        "verifying": "جارٍ التحقق...",
+        "needNewCode": "تحتاج رمزًا جديدًا؟",
+        "startOver": "ابدأ من جديد"
+      },
+      "resend": {
+        "action": "إعادة إرسال OTP",
+        "sending": "جارٍ إرسال OTP...",
+        "success": "تمت إعادة إرسال OTP. تفقد بريدك.",
+        "error": "فشل إعادة إرسال OTP"
+      },
+      "errors": {
+        "default": "فشل التحقق من OTP",
+        "missingEmail": "البريد مفقود. يرجى التسجيل مجددًا.",
+        "missingToken": "رمز الدخول مفقود"
+      }
+    },
+    "profile": {
+      "title": "أكمل ملفك الشخصي",
+      "notice": "يرجى إكمال ملفك الشخصي للمتابعة.",
+      "placeholder": "أضف نموذج إكمال الملف هنا.",
+      "skip": "تخطي الآن"
+    }
+  }
+}

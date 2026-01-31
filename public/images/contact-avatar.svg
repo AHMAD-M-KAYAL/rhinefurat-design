@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" role="img" aria-label="Contact person">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1b6bff"/>
+      <stop offset="100%" stop-color="#6fd3ff"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#dbe4ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" rx="200" fill="url(#bg)"/>
+  <circle cx="200" cy="150" r="120" fill="#ffffff" fill-opacity="0.12"/>
+  <circle cx="200" cy="210" r="170" fill="#ffffff" fill-opacity="0.08"/>
+  <circle cx="200" cy="155" r="70" fill="url(#accent)"/>
+  <path d="M80 360c18-72 69-112 120-112s102 40 120 112" fill="url(#accent)"/>
+</svg>

@@ -1,0 +1,229 @@
+{
+  "nav": {
+    "services": "Services",
+    "expertise": "Expertises",
+    "about": "About us",
+    "resources": "Resources",
+    "careers": "Work at RhineFurat",
+    "contact": "Contact",
+    "language": "Language",
+    "servicesMenu": {
+      "el1": "el1",
+      "el2": "el2",
+      "el3": "el3"
+    },
+    "expertiseMenu": {
+      "el1": "el1",
+      "el2": "el2",
+      "el3": "el3"
+    },
+    "aboutMenu": {
+      "el1": "el1",
+      "el2": "el2",
+      "el3": "el3"
+    },
+    "resourcesMenu": {
+      "el1": "el1",
+      "el2": "el2",
+      "el3": "el3"
+    }
+  },
+  "footer": {
+    "aboutBody": "RhineFurat is a Dutch IT company with over 150 employees, founded in 2005. We focus on long-term collaboration, stability, technology, and methodology.",
+    "quickLinksTitle": "Quick Links",
+    "links": {
+      "services": "Hire a developer",
+      "about": "About us",
+      "blog": "Blogs",
+      "contact": "Contact"
+    },
+    "contactTitle": "Contact details",
+    "addressLine1": "aaa-aaa 68 b",
+    "addressLine2": "3812 PM Amersfoort",
+    "email": "info@rhinefurat.com",
+    "reviewsTitle": "Reviews",
+    "reviewGoogleTitle": "RhineFurat",
+    "reviewGoogleCount": "13 Google reviews",
+    "reviewClutchScore": "4.5",
+    "reviewClutchLabel": "Based on 2 Clutch reviews",
+    "legalTerms": "Terms & Conditions",
+    "legalDisclaimer": "Disclaimer",
+    "legalPrivacy": "Privacy",
+    "legalCookies": "Cookie Policy",
+    "copyright": "(c) rhinefurat.com 2025"
+  },
+  "languageLabel": "Language",
+  "hero": {
+    "eyebrow": "RhineFurat",
+    "headlineStart": "RhineFurat",
+     "typedPhrases": [
+      "Talent and recruitment specialist for your remote development",
+      "second",
+      "third"
+    ],
+    "subtitle": "We assemble vetted, cross-border teams that plug into your workflow and deliver from day one.",
+    "MakeAppointment": "Make an appointment",
+    "ctaSecondary": "See our process"
+  },
+  "contact": {
+    "title": "Thinking about hiring remote developers?",
+    "subtitle": "Let's plan a meeting!",
+    "alert": {
+      "title": "There was a problem with your submission.",
+      "body": "Please check the fields below."
+    },
+    "labels": {
+      "firstName": "First name",
+      "lastName": "Last name",
+      "email": "Email address",
+      "phone": "Phone number",
+      "message": "How can we help you?"
+    },
+    "businessNote": "Please use a business email address. Gmail, Outlook or Hotmail accounts are not accepted.",
+    "cta": "Send meeting request",
+    "responseNote": "We typically respond within one business day.",
+    "profileName": "Lennaert Groen",
+    "profileRole": "Co-owner RhineFurat",
+    "profileQuote": "I'd be delighted to tell you more about our approach!",
+    "errors": {
+      "required": "This field is required.",
+      "emailInvalid": "Sorry, the provided email address is not valid for this form.",
+      "emailBusiness": "Please use a business email address."
+    }
+  },
+  "benefits": {
+    "eyebrow": "Benefits",
+    "title": "How we help our clients",
+    "items": {
+      "expertise": {
+        "title": "Deep technical expertise",
+        "description": "Work with senior engineers who keep your product modern and resilient."
+      },
+      "speed": {
+        "title": "Faster time to market",
+        "description": "Accelerate delivery with ready-to-go teams and proven workflows."
+      },
+      "flexibility": {
+        "title": "Flexible team scaling",
+        "description": "Ramp up or down quickly while keeping momentum on key initiatives."
+      },
+      "quality": {
+        "title": "Quality you can trust",
+        "description": "Solid engineering practices keep releases stable and predictable."
+      },
+      "partnership": {
+        "title": "Long-term partnership",
+        "description": "We invest in your roadmap and support your growth beyond delivery."
+      }
+    }
+  },
+  "auth": {
+    "nav": {
+      "login": "Log in",
+      "signup": "Sign up",
+      "logout": "Logout",
+      "loggingOut": "Logging out..."
+    },
+    "shell": {
+      "eyebrow": "RhineFurat Access",
+      "bullets": [
+        "Secure your workspace with one-time verification.",
+        "Choose your role and continue building with confidence.",
+        "Tokens stay local, and you stay in control."
+      ]
+    },
+    "login": {
+      "title": "Welcome back",
+      "subtitle": "Sign in to continue to your workspace.",
+      "fields": {
+        "email": {
+          "label": "Email",
+          "placeholder": "you@example.com"
+        },
+        "password": {
+          "label": "Password",
+          "placeholder": "Enter your password"
+        }
+      },
+      "actions": {
+        "signIn": "Sign in",
+        "signingIn": "Signing in...",
+        "newHere": "New here?",
+        "createAccount": "Create an account"
+      },
+      "errors": {
+        "default": "Login failed"
+      }
+    },
+    "register": {
+      "title": "Create your account",
+      "subtitle": "Join RhineFurat and verify your email in minutes.",
+      "fields": {
+        "email": {
+          "label": "Email",
+          "placeholder": "you@example.com"
+        },
+        "password": {
+          "label": "Password",
+          "placeholder": "Create a password"
+        },
+        "phone": {
+          "label": "Phone number",
+          "placeholder": "+31 6 12345678"
+        },
+        "role": {
+          "label": "Role"
+        }
+      },
+      "actions": {
+        "create": "Create account",
+        "creating": "Creating account...",
+        "alreadyRegistered": "Already registered?",
+        "signIn": "Sign in"
+      },
+      "errors": {
+        "default": "Registration failed"
+      }
+    },
+    "roles": {
+      "company": "Company",
+      "partner": "Partner",
+      "developer": "Developer"
+    },
+    "verify": {
+      "title": "Verify your email",
+      "subtitle": "Enter the OTP code we sent to your email.",
+      "info": "We sent a code to {email}.",
+      "missingEmail": "Please register first.",
+      "fields": {
+        "otp": {
+          "label": "OTP code",
+          "placeholder": "123456"
+        }
+      },
+      "actions": {
+        "verify": "Verify OTP",
+        "verifying": "Verifying...",
+        "needNewCode": "Need a new code?",
+        "startOver": "Start over"
+      },
+      "resend": {
+        "action": "Resend OTP",
+        "sending": "Sending OTP...",
+        "success": "OTP resent successfully. Check your inbox.",
+        "error": "Failed to resend OTP"
+      },
+      "errors": {
+        "default": "OTP verification failed",
+        "missingEmail": "Missing email. Please register again.",
+        "missingToken": "Missing access token"
+      }
+    },
+    "profile": {
+      "title": "Complete your profile",
+      "notice": "Please complete your profile to continue.",
+      "placeholder": "Add your profile completion form here.",
+      "skip": "Skip for now"
+    }
+  }
+}
