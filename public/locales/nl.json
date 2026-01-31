@@ -26,7 +26,10 @@
       "el1": "el1",
       "el2": "el2",
       "el3": "el3"
-    }
+    },
+    "settings": "Instellingen",
+    "openMenu": "Menu openen",
+    "closeMenu": "Menu sluiten"
   },
   "footer": {
     "aboutBody": "RhineFurat is een Nederlands IT-bedrijf met meer dan 150 medewerkers, opgericht in 2005. We focussen op langdurige samenwerking, stabiliteit, technologie en methodologie.",
@@ -56,14 +59,14 @@
   "hero": {
     "eyebrow": "RhineFurat",
     "headlineStart": "RhineFurat",
-     "typedPhrases": [
+    "typedPhrases": [
       "Talent- en recruitment specialisten voor ontwikkeling.",
       "first",
       "second"
     ],
     "subtitle": "Wij bouwen zorgvuldig geselecteerde teams die snel aansluiten en langdurig leveren.",
     "MakeAppointment": "Plan een afspraak"
-   },
+  },
   "contact": {
     "title": "Denk je aan het inhuren van remote developers?",
     "subtitle": "Laten we een meeting plannen!",
@@ -168,7 +171,12 @@
         },
         "phone": {
           "label": "Telefoonnummer",
-          "placeholder": "+31 6 12345678"
+          "placeholder": "Voer je telefoonnummer in"
+        },
+        "country": {
+          "label": "Land",
+          "placeholder": "Selecteer of typ een land",
+          "noResults": "Geen overeenkomende landen"
         },
         "role": {
           "label": "Rol"
@@ -181,6 +189,9 @@
         "signIn": "Inloggen"
       },
       "errors": {
+        "numberCodeLoad": "Kon landcodes niet laden.",
+        "countryCodeMissing": "Selecteer eerst een landcode voordat je verder gaat.",
+        "countryInvalid": "Kies een land uit de lijst.",
         "default": "Registratie mislukt"
       }
     },
@@ -223,6 +234,173 @@
       "notice": "Voltooi je profiel om verder te gaan.",
       "placeholder": "Voeg hier je profielgegevens toe.",
       "skip": "Nu overslaan"
+    },
+    "validation": {
+      "required": "Dit veld is verplicht.",
+      "emailInvalid": "Voer een geldig e-mailadres in",
+      "passwordMin": "Wachtwoord moet minimaal 8 tekens bevatten",
+      "phoneInvalid": "Telefoonnummer moet een geldig internationaal nummer zijn",
+      "phoneInvalidForCountry": "Telefoonnummer is ongeldig voor de gekozen landcode.",
+      "roleInvalid": "Rol moet company, partner of developer zijn",
+      "otpInvalid": "OTP moet 6 cijfers bevatten"
+    },
+    "session": {
+      "checking": "Je sessie wordt gecontroleerd..."
     }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "Je bent ingelogd. Gebruik deze ruimte voor geauthenticeerde content.",
+    "backHome": "Ga naar home"
+  },
+  "settings": {
+    "badge": "Instellingen",
+    "title": "Accountinstellingen",
+    "subtitle": "Beheer je profiel, taalvoorkeuren en beveiliging op ??n plek.",
+    "signedIn": "Ingelogd",
+    "accountFallback": "Je account",
+    "profile": {
+      "title": "Profiel",
+      "description": "Werk je developerprofiel bij zodat klanten je sneller vinden.",
+      "actionTitle": "Profiel bijwerken",
+      "actionSubtitle": "Bewerk je expertise, cv en links.",
+      "completeTitle": "Profiel voltooien",
+      "completeSubtitle": "Rond je expertise, cv en links af.",
+      "unavailable": "Deze actie is beschikbaar voor developeraccounts met een voltooid profiel."
+    },
+    "security": {
+      "title": "Beveiliging",
+      "description": "Be?indig je huidige sessie op dit apparaat.",
+      "logout": "Uitloggen",
+      "loggingOut": "Bezig met uitloggen...",
+      "logoutHint": "Veilig uitloggen van deze sessie.",
+      "logoutDialogTitle": "Uitloggen van je account?",
+      "logoutDialogDescription": "Je wordt op dit apparaat uitgelogd.",
+      "logoutDialogCancel": "Annuleren",
+      "logoutDialogConfirm": "Uitloggen",
+      "deleteProfile": "Profiel verwijderen",
+      "deleteProfileHint": "Verwijder je developerprofiel van RhineFurat.",
+      "deleteConfirm": "Weet je zeker dat je je profiel wilt verwijderen? Deze actie kan niet ongedaan worden gemaakt.",
+      "deleteConfirmPrompt": "Typ CONFIRM om je profiel te verwijderen.",
+      "deleteDialogTitle": "Profiel verwijderen?",
+      "deleteDialogDescription": "Deze actie verwijdert je developerprofiel permanent. Typ CONFIRM om door te gaan.",
+      "deleteDialogInputLabel": "Bevestiging",
+      "deleteDialogPlaceholder": "Typ CONFIRM",
+      "deleteDialogHint": "Voor de veiligheid kun je pas verwijderen nadat je CONFIRM hebt getypt.",
+      "deleteDialogCancel": "Annuleren",
+      "deleteDialogConfirm": "Profiel verwijderen",
+      "deleteUnavailable": "Maak eerst je profiel aan om verwijderen te gebruiken.",
+      "deleteFailed": "Verwijderen van profiel mislukt.",
+      "deletingProfile": "Profiel wordt verwijderd..."
+    },
+    "language": {
+      "title": "Taal",
+      "description": "Stel je voorkeurstaal voor de interface in.",
+      "current": "Huidig",
+      "switch": "Wisselen"
+    }
+  },
+  "developer": {
+    "profile": {
+      "create": {
+        "checkingRole": "Je rol wordt gecontroleerd...",
+        "badge": "Developerprofiel",
+        "title": "Vul je profiel met vertrouwen in",
+        "subtitle": "Voeg je ervaring, expertise en cv toe om de volledige RhineFurat-marktplaats te ontgrendelen. Het kost maar een paar minuten.",
+        "time": "Geschatte tijd: 3-5 minuten",
+        "skip": "Nu overslaan",
+        "whyTitle": "Waarom je profiel voltooien?",
+        "whyBody": "Een volledig profiel verhoogt je zichtbaarheid voor klanten en helpt ons je aan de juiste opdrachten te koppelen.",
+        "tip": "Tip: Gebruik een duidelijke functietitel en upload je nieuwste PDF-cv voor de snelste beoordeling.",
+        "bullets": {
+          "expertise": "Laat vaardigheden zien met expertises en technologie?n.",
+          "links": "Deel links naar je GitHub, LinkedIn of portfolio.",
+          "cv": "Profielen met cv's krijgen prioriteit bij ons team."
+        }
+      },
+      "update": {
+        "loading": "Je profiel wordt geladen...",
+        "badge": "Developerprofiel",
+        "title": "Werk je developerprofiel bij",
+        "subtitle": "Vernieuw je ervaring, expertise en links om zichtbaar te blijven voor de juiste klanten.",
+        "hint": "Houd het actueel",
+        "back": "Terug naar home",
+        "whyTitle": "Waarom je profiel bijwerken?",
+        "whyBody": "Een actueel profiel helpt klanten je te vinden voor de juiste rollen en verkort de beoordelingstijd.",
+        "tip": "Tip: Highlight recente projecten en zorg dat je cv up-to-date is.",
+        "bullets": {
+          "expertise": "Pas expertises en technologie?n aan naarmate je groeit.",
+          "links": "Werk portfolio-links bij om je nieuwste werk te tonen.",
+          "cv": "Upload de nieuwste versie van je cv."
+        },
+        "loadError": "Profielgegevens laden mislukt."
+      },
+      "form": {
+        "loading": "Profielformulier laden...",
+        "successCreate": "Profiel succesvol aangemaakt.",
+        "successUpdate": "Profiel succesvol bijgewerkt.",
+        "submit": {
+          "saving": "Opslaan...",
+          "create": "Profiel opslaan",
+          "update": "Profiel bijwerken"
+        },
+        "errors": {
+          "create": "Profiel aanmaken mislukt.",
+          "update": "Profiel bijwerken mislukt.",
+          "load": "Formuliergegevens laden mislukt."
+        }
+      },
+      "sections": {
+        "details": {
+          "title": "Developergegevens",
+          "firstName": "Voornaam *",
+          "lastName": "Achternaam *",
+          "jobTitle": "Functietitel *",
+          "expertiseLevel": "Expertiseniveau *",
+          "country": "Land *",
+          "city": "Stad *",
+          "jobType": "Jobtype *",
+          "selectExpertiseLevel": "Selecteer expertiseniveau",
+          "selectCountry": "Selecteer een land",
+          "selectJobType": "Selecteer een jobtype",
+          "errors": {
+            "firstNameRequired": "Voornaam is verplicht",
+            "lastNameRequired": "Achternaam is verplicht",
+            "jobTitleRequired": "Functietitel is verplicht",
+            "expertiseLevelRequired": "Expertiseniveau is verplicht",
+            "countryRequired": "Land is verplicht",
+            "cityRequired": "Stad is verplicht",
+            "jobTypeRequired": "Jobtype is verplicht"
+          }
+        },
+        "documents": {
+          "title": "Documenten",
+          "viewCv": "Huidige cv bekijken",
+          "cvLabel": "CV (alleen PDF)",
+          "errors": {
+            "required": "CV is verplicht",
+            "pdfOnly": "Alleen PDF-bestanden zijn toegestaan"
+          }
+        },
+        "links": {
+          "title": "Links",
+          "github": "GitHub",
+          "linkedin": "LinkedIn",
+          "portfolio": "Portfolio",
+          "githubPlaceholder": "https://github.com/username",
+          "linkedinPlaceholder": "https://linkedin.com/in/username",
+          "portfolioPlaceholder": "https://your-portfolio.com"
+        },
+        "expertise": {
+          "title": "Expertises & Technologie?n",
+          "empty": "Geen expertises beschikbaar.",
+          "noTech": "Geen technologie?n beschikbaar voor deze expertise."
+        }
+      }
+    }
+  },
+  "meta": {
+    "title": "RhineFurat",
+    "description": "RhineFurat platform voor remote developers en teams."
   }
 }

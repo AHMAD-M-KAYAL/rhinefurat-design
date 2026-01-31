@@ -5,20 +5,16 @@ import { Dialog, Transition } from "@headlessui/react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { getDirection, localeLabels, locales } from "@/lib/i18n/config";
+import { getDirection } from "@/lib/i18n/config";
 import { useTranslations } from "@/providers/TranslationProvider";
 import useDisclosure from "@/hooks/useDisclosure";
-import useLocalePath from "@/hooks/useLocalePath";
 
 export default function MobileMenu({
   navItems,
   hasToken = false,
-  onLogout,
-  isLoggingOut = false,
 }) {
   const { t, locale } = useTranslations();
   const pathname = usePathname();
-  const buildLocalePath = useLocalePath();
   const { isOpen, open, close, setIsOpen } = useDisclosure(false);
   const isRtl = getDirection(locale) === "rtl";
   const panelSideClass = isRtl ? "rounded-r-3xl" : "rounded-l-3xl";
@@ -33,7 +29,7 @@ export default function MobileMenu({
         type="button"
         onClick={open}
         className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white p-2 text-slate-700 shadow-sm transition hover:border-[#398141]/40 hover:text-[#398141]"
-        aria-label="Open menu"
+        aria-label={t("nav.openMenu")}
       >
         <svg
           className="h-6 w-6"
@@ -116,9 +112,9 @@ export default function MobileMenu({
                               type="button"
                               className="rounded-full border border-slate-200 bg-white p-2 text-slate-600 shadow-sm transition hover:border-[#398141]/40 hover:text-[#398141]"
                               onClick={close}
-                              aria-label="Close panel"
+                              aria-label={t("nav.closeMenu")}
                             >
-                              <span className="sr-only">Close panel</span>
+                              <span className="sr-only">{t("nav.closeMenu")}</span>
                               <svg
                                 width="18"
                                 height="18"
@@ -217,23 +213,6 @@ export default function MobileMenu({
                           )}
                         </nav>
 
-                        <div className="mt-6 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm">
-                          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
-                            {t('nav.language')}
-                          </p>
-                          <div className="mt-3 grid grid-cols-2 gap-2">
-                            {locales.map((value) => (
-                              <Link
-                                key={value}
-                                href={buildLocalePath(value)}
-                                className="rounded-full border border-slate-200 px-3 py-2 text-center text-sm font-medium text-slate-700 transition hover:border-[#398141]/40 hover:text-[#398141]"
-                                onClick={close}
-                              >
-                                {localeLabels[value]}
-                              </Link>
-                            ))}
-                          </div>
-                        </div>
                       </div>
 
                       <div className="border-t border-slate-200/80 bg-white/90 px-6 py-5">
@@ -245,19 +224,15 @@ export default function MobileMenu({
                           {t("nav.contact")}
                         </Link>
                         {hasToken ? (
-                          <button
-                            type="button"
-                            className="mb-4 inline-flex w-full cursor-pointer items-center justify-center rounded-full border border-rose-200 px-5 py-3 text-sm font-semibold text-rose-600 transition hover:border-rose-300 hover:text-rose-700 disabled:cursor-not-allowed disabled:opacity-60"
-                            onClick={() => {
-                              onLogout?.();
-                              close();
-                            }}
-                            disabled={isLoggingOut}
-                          >
-                            {isLoggingOut
-                              ? t("auth.nav.loggingOut")
-                              : t("auth.nav.logout")}
-                          </button>
+                          <div className="mb-4 grid gap-2">
+                            <Link
+                              href={`/${locale}/profile`}
+                              className="inline-flex w-full items-center justify-center rounded-full bg-[#398141] px-5 py-3 text-sm font-semibold text-white shadow-md shadow-[#398141]/20 transition hover:bg-[#398141]/90"
+                              onClick={close}
+                            >
+                              {t("nav.settings")}
+                            </Link>
+                          </div>
                         ) : (
                           <div className="mb-4 grid gap-2">
                             <Link

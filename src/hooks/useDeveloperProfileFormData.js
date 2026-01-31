@@ -84,7 +84,7 @@ export default function useDeveloperProfileFormData(locale) {
         if (!isActive) {
           return;
         }
-        setError(loadError?.message || "Failed to load form data.");
+        setError(loadError?.message || "developer.profile.form.errors.load");
       } finally {
         if (isActive) {
           setIsLoading(false);

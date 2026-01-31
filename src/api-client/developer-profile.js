@@ -11,6 +11,13 @@ function buildHeaders(locale, includeAuth = false) {
   };
 }
 
+function buildJsonHeaders(locale, includeAuth = false) {
+  return {
+    ...buildHeaders(locale, includeAuth),
+    Accept: "application/json",
+  };
+}
+
 export async function fetchDeveloperCountries(locale, signal) {
   const headers = buildHeaders(locale);
   return api.get(DEVELOPER_PROFILE_ENDPOINTS.countries, { headers, signal });
@@ -24,6 +31,67 @@ export async function fetchDeveloperJobTypes(locale, signal) {
 export async function fetchDeveloperExpertiseLevels(locale, signal) {
   const headers = buildHeaders(locale);
   return api.get(DEVELOPER_PROFILE_ENDPOINTS.expertiseLevels, { headers, signal });
+}
+
+export async function fetchDeveloperProfile(locale, signal) {
+  const headers = buildJsonHeaders(locale, true);
+  const hasHeaders = Object.keys(headers).length > 0;
+
+  const response = await fetch(DEVELOPER_PROFILE_ENDPOINTS.showProfile, {
+    method: "GET",
+    headers: hasHeaders ? headers : undefined,
+    signal,
+  });
+
+  if (!response.ok) {
+    const contentType = response.headers.get("content-type") || "";
+    const payload = contentType.includes("application/json")
+      ? await response.json()
+      : await response.text();
+    const message =
+      typeof payload === "string"
+        ? payload
+        : payload?.message || payload?.error || "Failed to load profile.";
+    throw new Error(message);
+  }
+
+  const contentType = response.headers.get("content-type") || "";
+  if (contentType.includes("application/json")) {
+    return response.json();
+  }
+  return response.text();
+}
+
+export async function deleteDeveloperProfile({ locale } = {}) {
+  const headers = buildJsonHeaders(locale, true);
+  const hasHeaders = Object.keys(headers).length > 0;
+
+  const response = await fetch(DEVELOPER_PROFILE_ENDPOINTS.deleteProfile, {
+    method: "DELETE",
+    headers: hasHeaders ? headers : undefined,
+  });
+
+  if (!response.ok) {
+    const contentType = response.headers.get("content-type") || "";
+    const payload = contentType.includes("application/json")
+      ? await response.json()
+      : await response.text();
+    const message =
+      typeof payload === "string"
+        ? payload
+        : payload?.message || payload?.error || "Profile deletion failed.";
+    throw new Error(message);
+  }
+
+  if (response.status === 204) {
+    return null;
+  }
+
+  const contentType = response.headers.get("content-type") || "";
+  if (contentType.includes("application/json")) {
+    return response.json();
+  }
+  return response.text();
 }
 
 function buildDeveloperProfileFormData(
@@ -79,6 +147,40 @@ export async function createDeveloperProfile({
   selectedTechnologies,
   locale,
 }) {
+  return submitDeveloperProfile(DEVELOPER_PROFILE_ENDPOINTS.createProfile, {
+    values,
+    selectedExpertiseIds,
+    selectedTechnologies,
+    locale,
+    fallbackMessage: "Profile creation failed.",
+  });
+}
+
+export async function updateDeveloperProfile({
+  values,
+  selectedExpertiseIds,
+  selectedTechnologies,
+  locale,
+}) {
+  return submitDeveloperProfile(DEVELOPER_PROFILE_ENDPOINTS.updateProfile, {
+    values,
+    selectedExpertiseIds,
+    selectedTechnologies,
+    locale,
+    fallbackMessage: "Profile update failed.",
+  });
+}
+
+async function submitDeveloperProfile(
+  endpoint,
+  {
+    values,
+    selectedExpertiseIds,
+    selectedTechnologies,
+    locale,
+    fallbackMessage,
+  }
+) {
   const formData = buildDeveloperProfileFormData(
     values,
     selectedExpertiseIds,
@@ -88,7 +190,7 @@ export async function createDeveloperProfile({
   const headers = buildHeaders(locale, true);
   const hasHeaders = Object.keys(headers).length > 0;
 
-  const response = await fetch(DEVELOPER_PROFILE_ENDPOINTS.createProfile, {
+  const response = await fetch(endpoint, {
     method: "POST",
     headers: hasHeaders ? headers : undefined,
     body: formData,
@@ -102,7 +204,7 @@ export async function createDeveloperProfile({
     const message =
       typeof payload === "string"
         ? payload
-        : payload?.message || payload?.error || "Profile creation failed.";
+        : payload?.message || payload?.error || fallbackMessage;
     throw new Error(message);
   }
 

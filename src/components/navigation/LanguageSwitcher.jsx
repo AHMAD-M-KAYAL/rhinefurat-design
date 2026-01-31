@@ -9,7 +9,11 @@ import useClickOutside from "@/hooks/useClickOutside";
 import useDisclosure from "@/hooks/useDisclosure";
 import useLocalePath from "@/hooks/useLocalePath";
 
-export default function LanguageSwitcher() {
+export default function LanguageSwitcher({
+  showOnMobile = false,
+  className = "",
+  buttonClassName = "",
+}) {
   const { locale } = useTranslations();
   const buildLocalePath = useLocalePath();
   const { isOpen, toggle, close } = useDisclosure(false);
@@ -17,11 +21,18 @@ export default function LanguageSwitcher() {
 
   useClickOutside(switcherRef, close, isOpen);
 
+  const wrapperClass = [
+    showOnMobile ? "relative" : "relative hidden sm:block",
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
-    <div ref={switcherRef} className="relative hidden sm:block">
+    <div ref={switcherRef} className={wrapperClass}>
       <button
         onClick={toggle}
-        className="flex list-none items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-800 shadow-sm transition hover:border-[#398141]/40"
+        className={`flex list-none items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-800 shadow-sm transition hover:border-[#398141]/40 ${buttonClassName}`}
       >
         <span>{localeLabels[locale]}</span>
         <span className="text-slate-500">

@@ -26,7 +26,10 @@
       "el1": "el1",
       "el2": "el2",
       "el3": "el3"
-    }
+    },
+    "settings": "الإعدادات",
+    "openMenu": "فتح القائمة",
+    "closeMenu": "إغلاق القائمة"
   },
   "footer": {
     "aboutBody": "RhineFurat هي شركة تقنية معلومات هولندية تضم أكثر من 150 موظفًا، تأسست عام 2005. نركز على الشراكات طويلة الأمد والاستقرار والتقنية والمنهجية.",
@@ -55,17 +58,15 @@
   "languageLabel": "اللغة",
   "hero": {
     "eyebrow": "RhineFurat",
-        "headlineStart": "RhineFurat",
-
-
-      "typedPhrases": [
-     "خبراء استقطاب المواهب لبناء بجودة عالية" ,
+    "headlineStart": "RhineFurat",
+    "typedPhrases": [
+      "خبراء استقطاب المواهب لبناء بجودة عالية",
       "عبارة اولى ",
       " عبارة ثانية"
     ],
     "subtitle": "نكوّن فرقًا مجرّبة تتكامل مع سير عملك وتبدأ الإنتاج فورًا.",
     "MakeAppointment": "احجز موعدًا"
-   },
+  },
   "contact": {
     "title": "هل تفكر في توظيف مطورين عن بعد؟",
     "subtitle": "دعنا نخطط لاجتماع!",
@@ -170,7 +171,12 @@
         },
         "phone": {
           "label": "رقم الهاتف",
-          "placeholder": "+31 6 12345678"
+          "placeholder": "أدخل رقم الهاتف"
+        },
+        "country": {
+          "label": "رمز الدولة",
+          "placeholder": "اختر أو اكتب الدولة",
+          "noResults": "لا توجد دول مطابقة"
         },
         "role": {
           "label": "الدور"
@@ -183,6 +189,9 @@
         "signIn": "تسجيل الدخول"
       },
       "errors": {
+        "numberCodeLoad": "تعذر تحميل رموز الدول.",
+        "countryCodeMissing": "يرجى اختيار رمز الدولة قبل الإرسال.",
+        "countryInvalid": "يرجى اختيار دولة من القائمة.",
         "default": "فشل التسجيل"
       }
     },
@@ -225,6 +234,173 @@
       "notice": "يرجى إكمال ملفك الشخصي للمتابعة.",
       "placeholder": "أضف نموذج إكمال الملف هنا.",
       "skip": "تخطي الآن"
+    },
+    "validation": {
+      "required": "هذا الحقل مطلوب.",
+      "emailInvalid": "أدخل بريدا إلكترونيا صالحا",
+      "passwordMin": "يجب أن تكون كلمة المرور 8 أحرف على الأقل",
+      "phoneInvalid": "يجب أن يكون رقم الهاتف دوليا صالحا",
+      "phoneInvalidForCountry": "رقم الهاتف غير صالح لرمز الدولة المختار.",
+      "roleInvalid": "يجب أن يكون الدور شركة أو شريك أو مطور",
+      "otpInvalid": "يجب أن يتكون رمز التحقق من 6 أرقام"
+    },
+    "session": {
+      "checking": "جارٍ التحقق من الجلسة..."
     }
+  },
+  "dashboard": {
+    "title": "لوحة التحكم",
+    "subtitle": "تم تسجيل الدخول. استخدم هذه المساحة للمحتوى المحمي.",
+    "backHome": "العودة إلى الصفحة الرئيسية"
+  },
+  "settings": {
+    "badge": "الإعدادات",
+    "title": "إعدادات الحساب",
+    "subtitle": "أدر ملفك الشخصي وتفضيلات اللغة والأمان من مكان واحد.",
+    "signedIn": "تم تسجيل الدخول",
+    "accountFallback": "حسابك",
+    "profile": {
+      "title": "الملف الشخصي",
+      "description": "حدث ملف المطور ليتمكن العملاء من العثور عليك بسرعة.",
+      "actionTitle": "تعديل الملف الشخصي",
+      "actionSubtitle": "عدل خبراتك والسيرة الذاتية والروابط.",
+      "completeTitle": "أكمل الملف الشخصي",
+      "completeSubtitle": "أكمل خبراتك والسيرة الذاتية والروابط.",
+      "unavailable": "هذه الميزة متاحة لحسابات المطورين ذات الملف المكتمل."
+    },
+    "security": {
+      "title": "الأمان",
+      "description": "إنهاء الجلسة الحالية على هذا الجهاز.",
+      "logout": "تسجيل الخروج",
+      "loggingOut": "جارٍ تسجيل الخروج...",
+      "logoutHint": "خروج آمن من هذه الجلسة.",
+      "logoutDialogTitle": "تسجيل الخروج من الحساب؟",
+      "logoutDialogDescription": "سيتم تسجيل خروجك على هذا الجهاز.",
+      "logoutDialogCancel": "إلغاء",
+      "logoutDialogConfirm": "تسجيل الخروج",
+      "deleteProfile": "حذف الملف الشخصي",
+      "deleteProfileHint": "احذف ملف المطور من RhineFurat.",
+      "deleteConfirm": "هل أنت متأكد من حذف ملفك الشخصي؟ لا يمكن التراجع عن هذا الإجراء.",
+      "deleteConfirmPrompt": "اكتب CONFIRM لحذف ملفك الشخصي.",
+      "deleteDialogTitle": "حذف الملف الشخصي؟",
+      "deleteDialogDescription": "سيؤدي هذا إلى حذف ملف المطور بشكل دائم. اكتب CONFIRM للمتابعة.",
+      "deleteDialogInputLabel": "التأكيد",
+      "deleteDialogPlaceholder": "اكتب CONFIRM",
+      "deleteDialogHint": "لأسباب أمنية، لا يمكن الحذف إلا بعد كتابة CONFIRM.",
+      "deleteDialogCancel": "إلغاء",
+      "deleteDialogConfirm": "حذف الملف الشخصي",
+      "deleteUnavailable": "أنشئ ملفك الشخصي أولاً لتفعيل الحذف.",
+      "deleteFailed": "فشل حذف الملف الشخصي.",
+      "deletingProfile": "جارٍ حذف الملف الشخصي..."
+    },
+    "language": {
+      "title": "اللغة",
+      "description": "اضبط لغتك المفضلة لواجهة الاستخدام.",
+      "current": "الحالية",
+      "switch": "تبديل"
+    }
+  },
+  "developer": {
+    "profile": {
+      "create": {
+        "checkingRole": "جارٍ التحقق من الدور...",
+        "badge": "ملف المطور",
+        "title": "أكمل ملفك بثقة",
+        "subtitle": "أضف خبرتك وتخصصاتك وسيرتك الذاتية لفتح كامل سوق RhineFurat. الأمر يستغرق دقائق فقط.",
+        "time": "الوقت المقدر: 3-5 دقائق",
+        "skip": "تخطي الآن",
+        "whyTitle": "لماذا إكمال الملف الشخصي؟",
+        "whyBody": "الملف المكتمل يزيد ظهورك لدى العملاء ويساعدنا على مطابقتك مع الفرص المناسبة.",
+        "tip": "نصيحة: استخدم مسمى وظيفيا واضحا وارفع أحدث سيرة ذاتية بصيغة PDF لتسريع المراجعة.",
+        "bullets": {
+          "expertise": "أبرز مهاراتك عبر التخصصات والتقنيات.",
+          "links": "شارك روابط GitHub وLinkedIn أو معرض أعمالك.",
+          "cv": "الملفات التي تتضمن سيرة ذاتية تحظى بأولوية المراجعة من فريقنا."
+        }
+      },
+      "update": {
+        "loading": "جارٍ تحميل ملفك...",
+        "badge": "ملف المطور",
+        "title": "تحديث ملف المطور",
+        "subtitle": "حدث خبرتك وتخصصاتك وروابطك لتظل ظاهرا للعملاء المناسبين.",
+        "hint": "حافظ عليه محدثا",
+        "back": "العودة إلى الصفحة الرئيسية",
+        "whyTitle": "لماذا تحديث الملف الشخصي؟",
+        "whyBody": "تحديث الملف يساعد العملاء على العثور عليك للأدوار المناسبة ويقلل وقت المراجعة.",
+        "tip": "نصيحة: أبرز مشاريعك الحديثة وتأكد من تحديث سيرتك الذاتية.",
+        "bullets": {
+          "expertise": "عدل التخصصات والتقنيات مع تطور خبرتك.",
+          "links": "حدث روابط المعرض لإظهار أحدث أعمالك.",
+          "cv": "ارفع أحدث نسخة من سيرتك الذاتية."
+        },
+        "loadError": "فشل تحميل بيانات الملف."
+      },
+      "form": {
+        "loading": "جارٍ تحميل نموذج الملف...",
+        "successCreate": "تم إنشاء الملف بنجاح.",
+        "successUpdate": "تم تحديث الملف بنجاح.",
+        "submit": {
+          "saving": "جارٍ الحفظ...",
+          "create": "حفظ الملف",
+          "update": "تحديث الملف"
+        },
+        "errors": {
+          "create": "فشل إنشاء الملف.",
+          "update": "فشل تحديث الملف.",
+          "load": "فشل تحميل بيانات النموذج."
+        }
+      },
+      "sections": {
+        "details": {
+          "title": "تفاصيل المطور",
+          "firstName": "الاسم الأول *",
+          "lastName": "اسم العائلة *",
+          "jobTitle": "المسمى الوظيفي *",
+          "expertiseLevel": "مستوى الخبرة *",
+          "country": "الدولة *",
+          "city": "المدينة *",
+          "jobType": "نوع الوظيفة *",
+          "selectExpertiseLevel": "اختر مستوى الخبرة",
+          "selectCountry": "اختر دولة",
+          "selectJobType": "اختر نوع الوظيفة",
+          "errors": {
+            "firstNameRequired": "الاسم الأول مطلوب",
+            "lastNameRequired": "اسم العائلة مطلوب",
+            "jobTitleRequired": "المسمى الوظيفي مطلوب",
+            "expertiseLevelRequired": "مستوى الخبرة مطلوب",
+            "countryRequired": "الدولة مطلوبة",
+            "cityRequired": "المدينة مطلوبة",
+            "jobTypeRequired": "نوع الوظيفة مطلوب"
+          }
+        },
+        "documents": {
+          "title": "المستندات",
+          "viewCv": "عرض السيرة الحالية",
+          "cvLabel": "السيرة الذاتية (PDF فقط)",
+          "errors": {
+            "required": "السيرة الذاتية مطلوبة",
+            "pdfOnly": "يسمح بملفات PDF فقط"
+          }
+        },
+        "links": {
+          "title": "الروابط",
+          "github": "GitHub",
+          "linkedin": "LinkedIn",
+          "portfolio": "معرض الأعمال",
+          "githubPlaceholder": "https://github.com/username",
+          "linkedinPlaceholder": "https://linkedin.com/in/username",
+          "portfolioPlaceholder": "https://your-portfolio.com"
+        },
+        "expertise": {
+          "title": "التخصصات والتقنيات",
+          "empty": "لا توجد تخصصات متاحة.",
+          "noTech": "لا توجد تقنيات متاحة لهذا التخصص."
+        }
+      }
+    }
+  },
+  "meta": {
+    "title": "RhineFurat",
+    "description": "منصة RhineFurat للمطورين والفرق عن بعد."
   }
 }

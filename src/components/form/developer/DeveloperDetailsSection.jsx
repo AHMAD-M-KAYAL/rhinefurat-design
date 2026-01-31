@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "@/providers/TranslationProvider";
+
 export default function DeveloperDetailsSection({
   register,
   errors,
@@ -7,23 +9,28 @@ export default function DeveloperDetailsSection({
   jobTypes,
   expertiseLevels,
 }) {
+  const { t } = useTranslations();
   const hasExpertiseLevels =
     Array.isArray(expertiseLevels) && expertiseLevels.length > 0;
 
   return (
     <div className="space-y-4 rounded-3xl border border-[#398141]/12 bg-white/90 p-6 shadow-[0_12px_30px_rgba(15,26,20,0.08)]">
       <h2 className="text-lg font-semibold text-slate-900">
-        Developer details
+        {t("developer.profile.sections.details.title")}
       </h2>
 
       <div className="grid gap-4 md:grid-cols-2">
         <div>
           <label className="text-sm font-semibold text-slate-700">
-            First name *
+            {t("developer.profile.sections.details.firstName")}
           </label>
           <input
             className="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm outline-none transition focus:border-[#398141] focus:ring-2 focus:ring-[#398141]/15"
-            {...register("first_name", { required: "First name is required" })}
+            {...register("first_name", {
+              required: t(
+                "developer.profile.sections.details.errors.firstNameRequired"
+              ),
+            })}
           />
           {errors.first_name && (
             <p className="mt-2 text-xs text-rose-500">
@@ -34,11 +41,15 @@ export default function DeveloperDetailsSection({
 
         <div>
           <label className="text-sm font-semibold text-slate-700">
-            Last name *
+            {t("developer.profile.sections.details.lastName")}
           </label>
           <input
             className="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm outline-none transition focus:border-[#398141] focus:ring-2 focus:ring-[#398141]/15"
-            {...register("last_name", { required: "Last name is required" })}
+            {...register("last_name", {
+              required: t(
+                "developer.profile.sections.details.errors.lastNameRequired"
+              ),
+            })}
           />
           {errors.last_name && (
             <p className="mt-2 text-xs text-rose-500">
@@ -51,11 +62,15 @@ export default function DeveloperDetailsSection({
       <div className="grid gap-4 md:grid-cols-2">
         <div>
           <label className="text-sm font-semibold text-slate-700">
-            Job title *
+            {t("developer.profile.sections.details.jobTitle")}
           </label>
           <input
             className="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm outline-none transition focus:border-[#398141] focus:ring-2 focus:ring-[#398141]/15"
-            {...register("job_title", { required: "Job title is required" })}
+            {...register("job_title", {
+              required: t(
+                "developer.profile.sections.details.errors.jobTitleRequired"
+              ),
+            })}
           />
           {errors.job_title && (
             <p className="mt-2 text-xs text-rose-500">
@@ -66,16 +81,20 @@ export default function DeveloperDetailsSection({
 
         <div>
           <label className="text-sm font-semibold text-slate-700">
-            Expertise level *
+            {t("developer.profile.sections.details.expertiseLevel")}
           </label>
           {hasExpertiseLevels ? (
             <select
               className="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm outline-none transition focus:border-[#398141] focus:ring-2 focus:ring-[#398141]/15"
               {...register("expertise_level", {
-                required: "Expertise level is required",
+                required: t(
+                  "developer.profile.sections.details.errors.expertiseLevelRequired"
+                ),
               })}
             >
-              <option value="">Select expertise level</option>
+              <option value="">
+                {t("developer.profile.sections.details.selectExpertiseLevel")}
+              </option>
               {expertiseLevels.map((level) => (
                 <option key={level.value} value={level.value}>
                   {level.label}
@@ -86,7 +105,9 @@ export default function DeveloperDetailsSection({
             <input
               className="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm outline-none transition focus:border-[#398141] focus:ring-2 focus:ring-[#398141]/15"
               {...register("expertise_level", {
-                required: "Expertise level is required",
+                required: t(
+                  "developer.profile.sections.details.errors.expertiseLevelRequired"
+                ),
               })}
             />
           )}
@@ -101,15 +122,19 @@ export default function DeveloperDetailsSection({
       <div className="grid gap-4 md:grid-cols-2">
         <div>
           <label className="text-sm font-semibold text-slate-700">
-            Country *
+            {t("developer.profile.sections.details.country")}
           </label>
           <select
             className="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm outline-none transition focus:border-[#398141] focus:ring-2 focus:ring-[#398141]/15"
             {...register("country_id", {
-              required: "Country is required",
+              required: t(
+                "developer.profile.sections.details.errors.countryRequired"
+              ),
             })}
           >
-            <option value="">Select a country</option>
+            <option value="">
+              {t("developer.profile.sections.details.selectCountry")}
+            </option>
             {countries.map((country) => (
               <option key={country.id} value={country.id}>
                 {country.name}
@@ -125,11 +150,15 @@ export default function DeveloperDetailsSection({
 
         <div>
           <label className="text-sm font-semibold text-slate-700">
-            City *
+            {t("developer.profile.sections.details.city")}
           </label>
           <input
             className="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm outline-none transition focus:border-[#398141] focus:ring-2 focus:ring-[#398141]/15"
-            {...register("city", { required: "City is required" })}
+            {...register("city", {
+              required: t(
+                "developer.profile.sections.details.errors.cityRequired"
+              ),
+            })}
           />
           {errors.city && (
             <p className="mt-2 text-xs text-rose-500">
@@ -141,13 +170,19 @@ export default function DeveloperDetailsSection({
 
       <div>
         <label className="text-sm font-semibold text-slate-700">
-          Job type *
+          {t("developer.profile.sections.details.jobType")}
         </label>
         <select
           className="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm outline-none transition focus:border-[#398141] focus:ring-2 focus:ring-[#398141]/15"
-          {...register("job_type", { required: "Job type is required" })}
+          {...register("job_type", {
+            required: t(
+              "developer.profile.sections.details.errors.jobTypeRequired"
+            ),
+          })}
         >
-          <option value="">Select a job type</option>
+          <option value="">
+            {t("developer.profile.sections.details.selectJobType")}
+          </option>
           {jobTypes.map((jobType) => (
             <option key={jobType.value} value={jobType.value}>
               {jobType.label}

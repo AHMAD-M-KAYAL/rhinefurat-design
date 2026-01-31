@@ -1,11 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useParams, useRouter } from "next/navigation";
 import { defaultLocale, isSupportedLocale } from "@/lib/i18n/config";
 import useDeveloperProfileFormData from "@/hooks/useDeveloperProfileFormData";
-import { createDeveloperProfile } from "@/api-client/developer-profile";
+import {
+  createDeveloperProfile,
+  updateDeveloperProfile,
+} from "@/api-client/developer-profile";
+import { useTranslations } from "@/providers/TranslationProvider";
 import DeveloperDetailsSection from "./developer/DeveloperDetailsSection";
 import DeveloperDocumentsSection from "./developer/DeveloperDocumentsSection";
 import DeveloperLinksSection from "./developer/DeveloperLinksSection";
@@ -17,10 +21,21 @@ function resolveLocale(params) {
     : defaultLocale;
 }
 
-export default function DeveloperCreateProfileForm() {
+export default function DeveloperCreateProfileForm({
+  mode = "create",
+  initialValues,
+  initialExpertiseIds,
+  initialTechnologies,
+  existingCvUrl,
+  isCvRequired,
+}) {
   const params = useParams();
   const router = useRouter();
   const locale = resolveLocale(params);
+  const { t } = useTranslations();
+  const isUpdate = mode === "update";
+  const cvRequired =
+    typeof isCvRequired === "boolean" ? isCvRequired : !isUpdate;
   const {
     countries,
     jobTypes,
@@ -29,18 +44,72 @@ export default function DeveloperCreateProfileForm() {
     isLoading,
     error: loadError,
   } = useDeveloperProfileFormData(locale);
-  const [selectedExpertiseIds, setSelectedExpertiseIds] = useState([]);
-  const [selectedTechnologies, setSelectedTechnologies] = useState({});
+  const [selectedExpertiseIds, setSelectedExpertiseIds] = useState(() =>
+    Array.isArray(initialExpertiseIds) ? initialExpertiseIds : []
+  );
+  const [selectedTechnologies, setSelectedTechnologies] = useState(() =>
+    initialTechnologies && typeof initialTechnologies === "object"
+      ? initialTechnologies
+      : {}
+  );
   const [serverError, setServerError] = useState("");
   const [submitSuccess, setSubmitSuccess] = useState(false);
 
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors, isSubmitting },
   } = useForm({
     mode: "onBlur",
+    defaultValues: initialValues || {},
   });
+
+  useEffect(() => {
+    if (initialValues && Object.keys(initialValues).length > 0) {
+      reset(initialValues);
+    }
+  }, [initialValues, reset]);
+
+  useEffect(() => {
+    if (initialExpertiseIds === undefined && initialTechnologies === undefined) {
+      return;
+    }
+
+    const hasExpertises =
+      Array.isArray(expertises) && expertises.length > 0;
+    const expertiseIdMap = new Map(
+      (expertises || []).map((expertise) => [
+        String(expertise.id),
+        expertise.id,
+      ])
+    );
+
+    if (Array.isArray(initialExpertiseIds)) {
+      const normalizedExpertiseIds = initialExpertiseIds
+        .map((id) =>
+          hasExpertises ? expertiseIdMap.get(String(id)) ?? id : id
+        )
+        .filter(
+          (id, index, arr) =>
+            arr.findIndex((value) => String(value) === String(id)) === index
+        );
+      setSelectedExpertiseIds(normalizedExpertiseIds);
+    }
+
+    if (initialTechnologies && typeof initialTechnologies === "object") {
+      const normalizedTechnologies = {};
+      Object.entries(initialTechnologies).forEach(([key, techIds]) => {
+        const mappedKey = hasExpertises
+          ? expertiseIdMap.get(String(key)) ?? key
+          : key;
+        normalizedTechnologies[mappedKey] = Array.isArray(techIds)
+          ? techIds
+          : [];
+      });
+      setSelectedTechnologies(normalizedTechnologies);
+    }
+  }, [expertises, initialExpertiseIds, initialTechnologies]);
 
   const toggleExpertise = (expertiseId) => {
     setSelectedExpertiseIds((prev) => {
@@ -80,28 +149,39 @@ export default function DeveloperCreateProfileForm() {
     setSubmitSuccess(false);
 
     try {
-      await createDeveloperProfile({
+      const submitProfile = isUpdate
+        ? updateDeveloperProfile
+        : createDeveloperProfile;
+
+      await submitProfile({
         values,
         selectedExpertiseIds,
         selectedTechnologies,
         locale,
       });
       setSubmitSuccess(true);
-      router.replace(`/${locale}`);
+      if (!isUpdate) {
+        router.replace(`/${locale}`);
+      }
     } catch (error) {
-      setServerError(error?.message || "Profile creation failed.");
+      const fallbackMessage = isUpdate
+        ? t("developer.profile.form.errors.update")
+        : t("developer.profile.form.errors.create");
+      setServerError(
+        error?.message || fallbackMessage
+      );
     }
   };
 
   if (isLoading) {
     return (
       <div className="rounded-3xl border border-[#398141]/15 bg-[#398141]/10 px-5 py-4 text-sm text-[#2f6a35]">
-        Loading profile form...
+        {t("developer.profile.form.loading")}
       </div>
     );
   }
 
-  const errorMessage = serverError || loadError;
+  const errorMessage = serverError || (loadError ? t(loadError) : "");
 
   return (
     <form className="space-y-6" onSubmit={handleSubmit(onSubmit)}>
@@ -112,7 +192,12 @@ export default function DeveloperCreateProfileForm() {
         jobTypes={jobTypes}
         expertiseLevels={expertiseLevels}
       />
-      <DeveloperDocumentsSection register={register} errors={errors} />
+      <DeveloperDocumentsSection
+        register={register}
+        errors={errors}
+        isRequired={cvRequired}
+        existingCvUrl={existingCvUrl}
+      />
       <DeveloperLinksSection register={register} />
       <DeveloperExpertiseSection
         expertises={expertises}
@@ -130,7 +215,9 @@ export default function DeveloperCreateProfileForm() {
 
       {submitSuccess && (
         <div className="rounded-2xl border border-[#398141]/20 bg-[#398141]/10 px-4 py-3 text-xs text-[#2f6a35] shadow-sm">
-          Profile created successfully.
+          {isUpdate
+            ? t("developer.profile.form.successUpdate")
+            : t("developer.profile.form.successCreate")}
         </div>
       )}
 
@@ -139,7 +226,11 @@ export default function DeveloperCreateProfileForm() {
         type="submit"
         disabled={isSubmitting}
       >
-        {isSubmitting ? "Saving..." : "Save profile"}
+        {isSubmitting
+          ? t("developer.profile.form.submit.saving")
+          : isUpdate
+          ? t("developer.profile.form.submit.update")
+          : t("developer.profile.form.submit.create")}
       </button>
     </form>
   );

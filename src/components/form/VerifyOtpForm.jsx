@@ -48,6 +48,14 @@ export default function VerifyOtpForm() {
     response?.is_profile_complete ??
     user?.is_profile_complete;
 
+  const resolveFieldError = (error) => {
+    if (!error?.message) {
+      return "";
+    }
+    const translated = t(error.message);
+    return translated === error.message ? error.message : translated;
+  };
+
   useEffect(() => {
     const pendingEmail = getPendingEmail();
     if (pendingEmail) {
@@ -125,7 +133,7 @@ export default function VerifyOtpForm() {
 
       if (response?.message === profileIncompleteMessage) {
         setProfileNotice(t("auth.profile.notice"));
-        router.replace(`/${locale}/complete-profile`);
+        router.replace(`/${locale}/profile`);
         return;
       }
 
@@ -160,7 +168,7 @@ export default function VerifyOtpForm() {
         />
         {errors.otp && (
           <p className="mt-2 text-xs text-rose-500">
-            {errors.otp.message}
+            {resolveFieldError(errors.otp)}
           </p>
         )}
       </div>

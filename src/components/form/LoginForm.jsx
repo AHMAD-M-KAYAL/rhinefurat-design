@@ -42,6 +42,14 @@ export default function LoginForm() {
     response?.is_profile_complete ??
     user?.is_profile_complete;
 
+  const resolveFieldError = (error) => {
+    if (!error?.message) {
+      return "";
+    }
+    const translated = t(error.message);
+    return translated === error.message ? error.message : translated;
+  };
+
   const {
     register,
     handleSubmit,
@@ -109,8 +117,8 @@ export default function LoginForm() {
          * 3️⃣ INCOMPLETE PROFILE
          * ----------------------------- */
         if (response?.message === profileIncompleteMessage) {
-          setProfileNotice("Please complete your profile to continue.");
-          router.replace(`/${locale}/complete-profile`);
+          setProfileNotice(t("auth.profile.notice"));
+          router.replace(`/${locale}/profile`);
           return;
         }
 
@@ -144,7 +152,7 @@ export default function LoginForm() {
         />
         {errors.email && (
           <p className="mt-2 text-xs text-rose-500">
-            {errors.email.message}
+            {resolveFieldError(errors.email)}
           </p>
         )}
       </div>
@@ -161,7 +169,7 @@ export default function LoginForm() {
         />
         {errors.password && (
           <p className="mt-2 text-xs text-rose-500">
-            {errors.password.message}
+            {resolveFieldError(errors.password)}
           </p>
         )}
       </div>

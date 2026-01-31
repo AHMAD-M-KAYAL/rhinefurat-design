@@ -6,9 +6,11 @@ import {
   getToken,
   isTokenExpired,
 } from "@/lib/auth/auth-storage";
+import { useTranslations } from "@/providers/TranslationProvider";
 
 export default function ProtectedLayout({ children }) {
   const [isReady, setIsReady] = useState(false);
+  const { t } = useTranslations();
 
   useEffect(() => {
     const token = getToken();
@@ -26,7 +28,7 @@ export default function ProtectedLayout({ children }) {
   if (!isReady) {
     return (
       <div className="flex min-h-screen items-center justify-center text-sm text-emerald-700">
-        Checking your session...
+        {t("auth.session.checking")}
       </div>
     );
   }

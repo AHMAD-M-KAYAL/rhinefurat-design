@@ -26,7 +26,10 @@
       "el1": "el1",
       "el2": "el2",
       "el3": "el3"
-    }
+    },
+    "settings": "Settings",
+    "openMenu": "Open menu",
+    "closeMenu": "Close panel"
   },
   "footer": {
     "aboutBody": "RhineFurat is a Dutch IT company with over 150 employees, founded in 2005. We focus on long-term collaboration, stability, technology, and methodology.",
@@ -56,7 +59,7 @@
   "hero": {
     "eyebrow": "RhineFurat",
     "headlineStart": "RhineFurat",
-     "typedPhrases": [
+    "typedPhrases": [
       "Talent and recruitment specialist for your remote development",
       "second",
       "third"
@@ -169,7 +172,12 @@
         },
         "phone": {
           "label": "Phone number",
-          "placeholder": "+31 6 12345678"
+          "placeholder": "Enter your phone number"
+        },
+        "country": {
+          "label": "Country",
+          "placeholder": "Select or type a country",
+          "noResults": "No matching countries"
         },
         "role": {
           "label": "Role"
@@ -182,6 +190,9 @@
         "signIn": "Sign in"
       },
       "errors": {
+        "numberCodeLoad": "Failed to load country codes.",
+        "countryCodeMissing": "Please select a country code before submitting.",
+        "countryInvalid": "Please choose a country from the list.",
         "default": "Registration failed"
       }
     },
@@ -224,6 +235,173 @@
       "notice": "Please complete your profile to continue.",
       "placeholder": "Add your profile completion form here.",
       "skip": "Skip for now"
+    },
+    "validation": {
+      "required": "This field is required.",
+      "emailInvalid": "Enter a valid email",
+      "passwordMin": "Password must be at least 8 characters",
+      "phoneInvalid": "Phone number must be a valid international number",
+      "phoneInvalidForCountry": "Phone number is invalid for the selected country code.",
+      "roleInvalid": "Role must be company, partner, or developer",
+      "otpInvalid": "OTP must be 6 digits"
+    },
+    "session": {
+      "checking": "Checking your session..."
     }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "You are signed in. Use this space for authenticated content.",
+    "backHome": "Go to home"
+  },
+  "settings": {
+    "badge": "Settings",
+    "title": "Account settings",
+    "subtitle": "Manage your profile, language preferences, and security from one place.",
+    "signedIn": "Signed in",
+    "accountFallback": "Your account",
+    "profile": {
+      "title": "Profile",
+      "description": "Update your developer profile so clients can find you faster.",
+      "actionTitle": "Update profile",
+      "actionSubtitle": "Edit your expertise, CV, and links.",
+      "completeTitle": "Complete profile",
+      "completeSubtitle": "Finish your expertise, CV, and links.",
+      "unavailable": "This action is available for developer accounts with a completed profile."
+    },
+    "security": {
+      "title": "Security",
+      "description": "End your current session on this device.",
+      "logout": "Log out",
+      "loggingOut": "Signing out...",
+      "logoutHint": "Secure logout from this session.",
+      "logoutDialogTitle": "Log out of your account?",
+      "logoutDialogDescription": "You will be signed out on this device.",
+      "logoutDialogCancel": "Cancel",
+      "logoutDialogConfirm": "Log out",
+      "deleteProfile": "Delete profile",
+      "deleteProfileHint": "Remove your developer profile from RhineFurat.",
+      "deleteConfirm": "Are you sure you want to delete your profile? This action can't be undone.",
+      "deleteConfirmPrompt": "Type CONFIRM to delete your profile.",
+      "deleteDialogTitle": "Delete your profile?",
+      "deleteDialogDescription": "This action permanently removes your developer profile. Type CONFIRM to continue.",
+      "deleteDialogInputLabel": "Confirmation",
+      "deleteDialogPlaceholder": "Type CONFIRM",
+      "deleteDialogHint": "For safety, deletion is enabled only after you type CONFIRM.",
+      "deleteDialogCancel": "Cancel",
+      "deleteDialogConfirm": "Delete profile",
+      "deleteUnavailable": "Create your profile first to enable deletion.",
+      "deleteFailed": "Profile deletion failed.",
+      "deletingProfile": "Deleting profile..."
+    },
+    "language": {
+      "title": "Language",
+      "description": "Set your preferred language for the interface.",
+      "current": "Current",
+      "switch": "Switch"
+    }
+  },
+  "developer": {
+    "profile": {
+      "create": {
+        "checkingRole": "Checking your role...",
+        "badge": "Developer profile",
+        "title": "Complete your profile with confidence",
+        "subtitle": "Add your experience, expertise, and CV to unlock the full RhineFurat marketplace. It only takes a few minutes.",
+        "time": "Estimated time: 3-5 minutes",
+        "skip": "Skip for now",
+        "whyTitle": "Why complete your profile?",
+        "whyBody": "A complete profile increases your visibility to clients and helps us match you with the right opportunities.",
+        "tip": "Tip: Use a clear job title and upload your latest PDF CV for the best review speed.",
+        "bullets": {
+          "expertise": "Showcase skills with expertises and technologies.",
+          "links": "Share links to your GitHub, LinkedIn, or portfolio.",
+          "cv": "Profiles with CVs are prioritized by our team."
+        }
+      },
+      "update": {
+        "loading": "Loading your profile...",
+        "badge": "Developer profile",
+        "title": "Update your developer profile",
+        "subtitle": "Refresh your experience, expertise, and links to stay visible to the right clients.",
+        "hint": "Keep it current",
+        "back": "Back to home",
+        "whyTitle": "Why update your profile?",
+        "whyBody": "Keeping your profile current helps clients find you for the right roles and shortens your review time.",
+        "tip": "Tip: Highlight recent projects and make sure your CV is up to date.",
+        "bullets": {
+          "expertise": "Adjust expertises and technologies as you grow.",
+          "links": "Refresh portfolio links to show your latest work.",
+          "cv": "Upload the newest version of your CV."
+        },
+        "loadError": "Failed to load profile data."
+      },
+      "form": {
+        "loading": "Loading profile form...",
+        "successCreate": "Profile created successfully.",
+        "successUpdate": "Profile updated successfully.",
+        "submit": {
+          "saving": "Saving...",
+          "create": "Save profile",
+          "update": "Update profile"
+        },
+        "errors": {
+          "create": "Profile creation failed.",
+          "update": "Profile update failed.",
+          "load": "Failed to load form data."
+        }
+      },
+      "sections": {
+        "details": {
+          "title": "Developer details",
+          "firstName": "First name *",
+          "lastName": "Last name *",
+          "jobTitle": "Job title *",
+          "expertiseLevel": "Expertise level *",
+          "country": "Country *",
+          "city": "City *",
+          "jobType": "Job type *",
+          "selectExpertiseLevel": "Select expertise level",
+          "selectCountry": "Select a country",
+          "selectJobType": "Select a job type",
+          "errors": {
+            "firstNameRequired": "First name is required",
+            "lastNameRequired": "Last name is required",
+            "jobTitleRequired": "Job title is required",
+            "expertiseLevelRequired": "Expertise level is required",
+            "countryRequired": "Country is required",
+            "cityRequired": "City is required",
+            "jobTypeRequired": "Job type is required"
+          }
+        },
+        "documents": {
+          "title": "Documents",
+          "viewCv": "View current CV",
+          "cvLabel": "CV (PDF only)",
+          "errors": {
+            "required": "CV is required",
+            "pdfOnly": "Only PDF files are allowed"
+          }
+        },
+        "links": {
+          "title": "Links",
+          "github": "GitHub",
+          "linkedin": "LinkedIn",
+          "portfolio": "Portfolio",
+          "githubPlaceholder": "https://github.com/username",
+          "linkedinPlaceholder": "https://linkedin.com/in/username",
+          "portfolioPlaceholder": "https://your-portfolio.com"
+        },
+        "expertise": {
+          "title": "Expertises & Technologies",
+          "empty": "No expertises available.",
+          "noTech": "No technologies available for this expertise."
+        }
+      }
+    }
+  },
+  "meta": {
+    "title": "RhineFurat",
+    "description": "RhineFurat platform for remote developers and teams."
   }
 }

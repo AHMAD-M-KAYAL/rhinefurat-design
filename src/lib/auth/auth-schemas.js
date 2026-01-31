@@ -1,28 +1,39 @@
 import { z } from "zod";
 
+const requiredMessage = "auth.validation.required";
+
 const passwordSchema = z
-  .string()
-  .min(8, "Password must be at least 8 characters");
+  .string({ required_error: requiredMessage })
+  .min(8, "auth.validation.passwordMin");
 
 const phoneSchema = z
-  .string()
-  .regex(/^\+?\d{8,15}$/, "Phone number must be a valid international number");
+  .string({ required_error: requiredMessage })
+  .min(1, requiredMessage);
+
+const countryNameSchema = z
+  .string({ required_error: requiredMessage })
+  .min(1, requiredMessage);
+
+const emailSchema = z
+  .string({ required_error: requiredMessage })
+  .email("auth.validation.emailInvalid");
 
 export const loginSchema = z.object({
-  email: z.string().email("Enter a valid email"),
+  email: emailSchema,
   password: passwordSchema,
 });
 
 export const registerSchema = z.object({
-  email: z.string().email("Enter a valid email"),
+  email: emailSchema,
   password: passwordSchema,
   phone_number: phoneSchema,
+  country_name: countryNameSchema,
   role: z.enum(["company", "partner", "developer"], {
-    errorMap: () => ({ message: "Role must be company, partner, or developer" }),
+    errorMap: () => ({ message: "auth.validation.roleInvalid" }),
   }),
 });
 
 export const verifyOtpSchema = z.object({
-  email: z.string().email("Enter a valid email"),
-  otp: z.string().regex(/^\d{6}$/, "OTP must be 6 digits"),
+  email: emailSchema,
+  otp: z.string({ required_error: requiredMessage }).regex(/^\d{6}$/, "auth.validation.otpInvalid"),
 });
