@@ -112,6 +112,28 @@ export default function LoginForm() {
           );
           return;
         }
+        if (storedRole === "company") {
+          if (!isProfileComplete) {
+            if (response?.message === profileIncompleteMessage) {
+              setProfileNotice(t("auth.profile.notice"));
+            }
+            router.replace(`/${locale}/complete-profile`);
+            return;
+          }
+          router.replace(`/${locale}`);
+          return;
+        }
+        if (storedRole === "partner") {
+          if (!isProfileComplete) {
+            if (response?.message === profileIncompleteMessage) {
+              setProfileNotice(t("auth.profile.notice"));
+            }
+            router.replace(`/${locale}/partner/create-profile`);
+            return;
+          }
+          router.replace(`/${locale}`);
+          return;
+        }
 
         /** -----------------------------
          * 3️⃣ INCOMPLETE PROFILE

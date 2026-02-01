@@ -23,8 +23,23 @@ export function buildApiUrl(endpoint = "") {
   return `${base}/${path}`;
 }
 
+import { resolveLocale } from "@/lib/auth/auth-storage";
+
+function resolveAcceptLanguage() {
+  if (typeof window === "undefined") {
+    return "";
+  }
+  return resolveLocale(window.location.pathname || "");
+}
+
 async function request(endpoint, method, options = {}) {
   const headers = { ...(options.headers || {}) };
+  if (method === "GET" && !headers["Accept-Language"]) {
+    const locale = resolveAcceptLanguage();
+    if (locale) {
+      headers["Accept-Language"] = locale;
+    }
+  }
   if (options.body) {
     headers["Content-Type"] = "application/json";
   }

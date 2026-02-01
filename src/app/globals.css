@@ -27,6 +27,21 @@ body {
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
+.select-field {
+  appearance: none;
+  padding-inline-end: 2.5rem;
+  padding-inline-start: 1rem;
+  text-align: start;
+}
+
+.select-chevron {
+  position: absolute;
+  inset-inline-end: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
 @keyframes hero-fade-up {
   from {
     opacity: 0;

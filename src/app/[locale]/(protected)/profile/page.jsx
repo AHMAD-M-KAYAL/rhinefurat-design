@@ -42,16 +42,24 @@ export default function ProfilePage() {
   const [canEdit, setCanEdit] = useState(false);
   const [isProfileComplete, setIsProfileComplete] = useState(true);
   const [editPath, setEditPath] = useState(`/${locale}`);
+  const [profileViewPath, setProfileViewPath] = useState(
+    `/${locale}/profile/view`
+  );
   const [user, setUser] = useState(null);
+  const [role, setRole] = useState(null);
 
   useEffect(() => {
     setUser(getStoredUser());
-    const role = getStoredRole();
+    const storedRole = getStoredRole();
+    setRole(storedRole);
     const storedProfileComplete = getStoredProfileComplete();
-    const isDeveloper = role === "developer";
-    const profileComplete = isDeveloper ? storedProfileComplete : true;
+    const isDeveloper = storedRole === "developer";
+    const isCompany = storedRole === "company";
+    const isPartner = storedRole === "partner";
+    const profileComplete =
+      isDeveloper || isCompany || isPartner ? storedProfileComplete : true;
     setIsProfileComplete(profileComplete);
-    setCanEdit(isDeveloper);
+    setCanEdit(isDeveloper || isCompany || isPartner);
     if (isDeveloper) {
       setEditPath(
         profileComplete
@@ -60,7 +68,27 @@ export default function ProfilePage() {
       );
       return;
     }
+    if (isCompany) {
+      setEditPath(
+        profileComplete
+          ? `/${locale}/company/profile`
+          : `/${locale}/complete-profile`
+      );
+      return;
+    }
+    if (isPartner) {
+      setEditPath(
+        profileComplete
+          ? `/${locale}/partner/update-profile`
+          : `/${locale}/partner/create-profile`
+      );
+      return;
+    }
     setEditPath(`/${locale}`);
+  }, [locale]);
+
+  useEffect(() => {
+    setProfileViewPath(`/${locale}/profile/view`);
   }, [locale]);
 
   const profileActionTitle = isProfileComplete
@@ -69,7 +97,7 @@ export default function ProfilePage() {
   const profileActionSubtitle = isProfileComplete
     ? t("settings.profile.actionSubtitle")
     : t("settings.profile.completeSubtitle");
-  const canDelete = canEdit && isProfileComplete;
+  const canDelete = role === "developer" && isProfileComplete;
   const normalizedDeleteConfirmation = deleteConfirmation.trim().toUpperCase();
   const isDeleteConfirmationValid = normalizedDeleteConfirmation === "CONFIRM";
 
@@ -176,13 +204,23 @@ export default function ProfilePage() {
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
             <div className="space-y-6">
               <section className="space-y-4 rounded-3xl border border-[#398141]/12 bg-white/90 p-6 shadow-[0_12px_30px_rgba(15,26,20,0.08)]">
-                <div className="space-y-2">
-                  <h2 className="text-lg font-semibold text-slate-900">
-                    {t("settings.profile.title")}
-                  </h2>
-                  <p className="text-xs text-slate-500">
-                    {t("settings.profile.description")}
-                  </p>
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="space-y-2">
+                    <h2 className="text-lg font-semibold text-slate-900">
+                      {t("settings.profile.title")}
+                    </h2>
+                    <p className="text-xs text-slate-500">
+                      {t("settings.profile.description")}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    className="inline-flex items-center rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition hover:border-[#398141]/40 hover:text-[#398141] disabled:cursor-not-allowed disabled:opacity-60"
+                    onClick={() => router.push(profileViewPath)}
+                    disabled={!canEdit}
+                  >
+                    {t("settings.profile.viewButton")}
+                  </button>
                 </div>
                 <button
                   type="button"

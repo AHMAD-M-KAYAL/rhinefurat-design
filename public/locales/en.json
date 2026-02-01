@@ -234,7 +234,8 @@
       "title": "Complete your profile",
       "notice": "Please complete your profile to continue.",
       "placeholder": "Add your profile completion form here.",
-      "skip": "Skip for now"
+      "skip": "Skip for now",
+      "successNotice": "Your profile has been saved successfully."
     },
     "validation": {
       "required": "This field is required.",
@@ -263,11 +264,22 @@
     "profile": {
       "title": "Profile",
       "description": "Update your developer profile so clients can find you faster.",
+      "viewButton": "View profile",
       "actionTitle": "Update profile",
       "actionSubtitle": "Edit your expertise, CV, and links.",
       "completeTitle": "Complete profile",
       "completeSubtitle": "Finish your expertise, CV, and links.",
       "unavailable": "This action is available for developer accounts with a completed profile."
+    },
+    "account": {
+      "title": "Account overview",
+      "subtitle": "Your saved user info.",
+      "email": "Email",
+      "phone": "Phone",
+      "role": "Role",
+      "profileStatus": "Profile status",
+      "profileComplete": "Complete",
+      "profileIncomplete": "Incomplete"
     },
     "security": {
       "title": "Security",
@@ -299,6 +311,102 @@
       "description": "Set your preferred language for the interface.",
       "current": "Current",
       "switch": "Switch"
+    }
+  },
+  "company": {
+    "profile": {
+      "page": {
+        "badge": "Company profile",
+        "title": "Manage your company profile",
+        "subtitle": "Keep your company information accurate and up to date.",
+        "loading": "Loading company profile...",
+        "back": "Back to home",
+        "loadError": "Failed to load company profile.",
+        "statusComplete": "Profile complete",
+        "statusIncomplete": "Profile incomplete"
+      },
+      "form": {
+        "loading": "Loading company form...",
+        "successCreate": "Company profile saved successfully.",
+        "successUpdate": "Company profile updated successfully.",
+        "submit": {
+          "saving": "Saving...",
+          "create": "Save company profile",
+          "update": "Update company profile"
+        },
+        "fields": {
+          "name": "Company name *",
+          "type": "Company type *",
+          "businessField": "Business field *",
+          "description": "Description *",
+          "website": "Website (optional)",
+          "websitePlaceholder": "https://example.com",
+          "country": "Country *",
+          "city": "City *",
+          "selectType": "Select a company type",
+          "selectCountry": "Select a country"
+        },
+        "errors": {
+          "create": "Company profile creation failed.",
+          "update": "Company profile update failed.",
+          "load": "Failed to load company data.",
+          "nameRequired": "Company name is required",
+          "typeRequired": "Company type is required",
+          "typeInvalid": "Company type is invalid",
+          "businessFieldRequired": "Business field is required",
+          "descriptionRequired": "Description is required",
+          "countryRequired": "Country is required",
+          "countryInvalid": "Country is invalid",
+          "cityRequired": "City is required",
+          "websiteInvalid": "Enter a valid website URL"
+        }
+      }
+    }
+  },
+  "partner": {
+    "profile": {
+      "create": {
+        "checkingRole": "Checking your role...",
+        "badge": "Partner profile",
+        "title": "Create your partner profile",
+        "subtitle": "Share the essentials about your organization.",
+        "back": "Back to home"
+      },
+      "update": {
+        "loading": "Loading partner profile...",
+        "badge": "Partner profile",
+        "title": "Update your partner profile",
+        "subtitle": "Keep your partner information up to date.",
+        "back": "Back to home",
+        "loadError": "Failed to load partner profile."
+      },
+      "form": {
+        "loading": "Loading partner form...",
+        "successCreate": "Partner profile saved successfully.",
+        "successUpdate": "Partner profile updated successfully.",
+        "submit": {
+          "saving": "Saving...",
+          "create": "Save partner profile",
+          "update": "Update partner profile"
+        },
+        "fields": {
+          "name": "Partner name *",
+          "type": "Entity type *",
+          "description": "Description *",
+          "specialization": "Specialization *",
+          "selectType": "Select an entity type"
+        },
+        "errors": {
+          "create": "Partner profile creation failed.",
+          "update": "Partner profile update failed.",
+          "load": "Failed to load partner data.",
+          "nameRequired": "Partner name is required",
+          "typeRequired": "Entity type is required",
+          "typeInvalid": "Entity type is invalid",
+          "descriptionRequired": "Description is required",
+          "specializationRequired": "Specialization is required"
+        }
+      }
     }
   },
   "developer": {
@@ -398,6 +506,55 @@
           "noTech": "No technologies available for this expertise."
         }
       }
+    }
+  },
+  "profileView": {
+    "badge": "Profile",
+    "title": "My profile",
+    "subtitle": "Review the details saved for your account.",
+    "editButton": "Edit profile",
+    "loading": "Loading profile...",
+    "empty": "No profile data available yet.",
+    "backToSettings": "Back to settings",
+    "backHome": "Back to home",
+    "downloadCv": "Download CV",
+    "errors": {
+      "load": "Failed to load profile.",
+      "missingRole": "Missing role information."
+    },
+    "sections": {
+      "details": "Details",
+      "links": "Links",
+      "documents": "Documents",
+      "expertise": "Expertises & technologies",
+      "company": "Company profile",
+      "partner": "Partner profile"
+    },
+    "fields": {
+      "firstName": "First name",
+      "lastName": "Last name",
+      "jobTitle": "Job title",
+      "expertiseLevel": "Expertise level",
+      "country": "Country",
+      "city": "City",
+      "jobType": "Job type",
+      "email": "Email",
+      "phone": "Phone number",
+      "role": "Role",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "portfolio": "Portfolio",
+      "cv": "CV (PDF)",
+      "companyName": "Company name",
+      "companyType": "Company type",
+      "businessField": "Business field",
+      "description": "Description",
+      "website": "Website",
+      "partnerName": "Partner name",
+      "partnerType": "Partner type",
+      "specialization": "Specialization",
+      "createdAt": "Created",
+      "updatedAt": "Last updated"
     }
   },
   "meta": {

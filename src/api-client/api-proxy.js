@@ -42,3 +42,32 @@ export async function proxyPost(request, endpoint) {
 
   return { status: response.status, payload, contentType };
 }
+
+export async function proxyGet(request, endpoint) {
+  const headers = {};
+  const acceptLanguage = request.headers.get("accept-language");
+  const authorization = request.headers.get("authorization");
+  const accept = request.headers.get("accept");
+
+  if (acceptLanguage) {
+    headers["Accept-Language"] = acceptLanguage;
+  }
+
+  if (authorization) {
+    headers["Authorization"] = authorization;
+  }
+
+  headers["Accept"] = accept || "application/json";
+
+  const response = await fetch(buildUrl(endpoint), {
+    method: "GET",
+    headers,
+  });
+
+  const contentType = response.headers.get("content-type") || "";
+  const isJson = contentType.includes("application/json");
+  const payload =
+    response.status === 204 ? null : isJson ? await response.json() : await response.text();
+
+  return { status: response.status, payload, contentType };
+}

@@ -233,7 +233,8 @@
       "title": "Voltooi je profiel",
       "notice": "Voltooi je profiel om verder te gaan.",
       "placeholder": "Voeg hier je profielgegevens toe.",
-      "skip": "Nu overslaan"
+      "skip": "Nu overslaan",
+      "successNotice": "Je profiel is succesvol opgeslagen."
     },
     "validation": {
       "required": "Dit veld is verplicht.",
@@ -262,11 +263,22 @@
     "profile": {
       "title": "Profiel",
       "description": "Werk je developerprofiel bij zodat klanten je sneller vinden.",
+      "viewButton": "Profiel bekijken",
       "actionTitle": "Profiel bijwerken",
       "actionSubtitle": "Bewerk je expertise, cv en links.",
       "completeTitle": "Profiel voltooien",
       "completeSubtitle": "Rond je expertise, cv en links af.",
       "unavailable": "Deze actie is beschikbaar voor developeraccounts met een voltooid profiel."
+    },
+    "account": {
+      "title": "Accountoverzicht",
+      "subtitle": "Je opgeslagen gebruikersgegevens.",
+      "email": "E-mail",
+      "phone": "Telefoon",
+      "role": "Rol",
+      "profileStatus": "Profielstatus",
+      "profileComplete": "Voltooid",
+      "profileIncomplete": "Niet voltooid"
     },
     "security": {
       "title": "Beveiliging",
@@ -298,6 +310,102 @@
       "description": "Stel je voorkeurstaal voor de interface in.",
       "current": "Huidig",
       "switch": "Wisselen"
+    }
+  },
+  "company": {
+    "profile": {
+      "page": {
+        "badge": "Bedrijfsprofiel",
+        "title": "Beheer je bedrijfsprofiel",
+        "subtitle": "Houd je bedrijfsinformatie accuraat en up-to-date.",
+        "loading": "Bedrijfsprofiel laden...",
+        "back": "Terug naar home",
+        "loadError": "Bedrijfsprofiel laden mislukt.",
+        "statusComplete": "Profiel voltooid",
+        "statusIncomplete": "Profiel niet voltooid"
+      },
+      "form": {
+        "loading": "Bedrijfsformulier laden...",
+        "successCreate": "Bedrijfsprofiel succesvol opgeslagen.",
+        "successUpdate": "Bedrijfsprofiel succesvol bijgewerkt.",
+        "submit": {
+          "saving": "Opslaan...",
+          "create": "Bedrijfsprofiel opslaan",
+          "update": "Bedrijfsprofiel bijwerken"
+        },
+        "fields": {
+          "name": "Bedrijfsnaam *",
+          "type": "Bedrijfstype *",
+          "businessField": "Bedrijfssector *",
+          "description": "Beschrijving *",
+          "website": "Website (optioneel)",
+          "websitePlaceholder": "https://voorbeeld.nl",
+          "country": "Land *",
+          "city": "Stad *",
+          "selectType": "Selecteer een bedrijfstype",
+          "selectCountry": "Selecteer een land"
+        },
+        "errors": {
+          "create": "Opslaan van bedrijfsprofiel mislukt.",
+          "update": "Bijwerken van bedrijfsprofiel mislukt.",
+          "load": "Bedrijfsgegevens laden mislukt.",
+          "nameRequired": "Bedrijfsnaam is verplicht",
+          "typeRequired": "Bedrijfstype is verplicht",
+          "typeInvalid": "Bedrijfstype is ongeldig",
+          "businessFieldRequired": "Bedrijfssector is verplicht",
+          "descriptionRequired": "Beschrijving is verplicht",
+          "countryRequired": "Land is verplicht",
+          "countryInvalid": "Land is ongeldig",
+          "cityRequired": "Stad is verplicht",
+          "websiteInvalid": "Vul een geldige URL in"
+        }
+      }
+    }
+  },
+  "partner": {
+    "profile": {
+      "create": {
+        "checkingRole": "Je rol wordt gecontroleerd...",
+        "badge": "Partnerprofiel",
+        "title": "Partnerprofiel aanmaken",
+        "subtitle": "Deel de belangrijkste gegevens over je organisatie.",
+        "back": "Terug naar home"
+      },
+      "update": {
+        "loading": "Partnerprofiel laden...",
+        "badge": "Partnerprofiel",
+        "title": "Partnerprofiel bijwerken",
+        "subtitle": "Houd je partnerinformatie up-to-date.",
+        "back": "Terug naar home",
+        "loadError": "Partnerprofiel laden mislukt."
+      },
+      "form": {
+        "loading": "Partnerformulier laden...",
+        "successCreate": "Partnerprofiel succesvol opgeslagen.",
+        "successUpdate": "Partnerprofiel succesvol bijgewerkt.",
+        "submit": {
+          "saving": "Opslaan...",
+          "create": "Partnerprofiel opslaan",
+          "update": "Partnerprofiel bijwerken"
+        },
+        "fields": {
+          "name": "Partnernaam *",
+          "type": "Entiteitstype *",
+          "description": "Beschrijving *",
+          "specialization": "Specialisatie *",
+          "selectType": "Selecteer een entiteitstype"
+        },
+        "errors": {
+          "create": "Aanmaken van partnerprofiel mislukt.",
+          "update": "Bijwerken van partnerprofiel mislukt.",
+          "load": "Partnergegevens laden mislukt.",
+          "nameRequired": "Partnernaam is verplicht",
+          "typeRequired": "Entiteitstype is verplicht",
+          "typeInvalid": "Entiteitstype is ongeldig",
+          "descriptionRequired": "Beschrijving is verplicht",
+          "specializationRequired": "Specialisatie is verplicht"
+        }
+      }
     }
   },
   "developer": {
@@ -397,6 +505,55 @@
           "noTech": "Geen technologie?n beschikbaar voor deze expertise."
         }
       }
+    }
+  },
+  "profileView": {
+    "badge": "Profiel",
+    "title": "Mijn profiel",
+    "subtitle": "Bekijk de opgeslagen gegevens van je account.",
+    "editButton": "Profiel bewerken",
+    "loading": "Profiel laden...",
+    "empty": "Er zijn nog geen profielgegevens beschikbaar.",
+    "backToSettings": "Terug naar instellingen",
+    "backHome": "Terug naar home",
+    "downloadCv": "CV downloaden",
+    "errors": {
+      "load": "Profiel laden mislukt.",
+      "missingRole": "Rolinformatie ontbreekt."
+    },
+    "sections": {
+      "details": "Gegevens",
+      "links": "Links",
+      "documents": "Documenten",
+      "expertise": "Expertises & technologieën",
+      "company": "Bedrijfsprofiel",
+      "partner": "Partnerprofiel"
+    },
+    "fields": {
+      "firstName": "Voornaam",
+      "lastName": "Achternaam",
+      "jobTitle": "Functietitel",
+      "expertiseLevel": "Expertiseniveau",
+      "country": "Land",
+      "city": "Stad",
+      "jobType": "Soort dienstverband",
+      "email": "E-mail",
+      "phone": "Telefoonnummer",
+      "role": "Rol",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "portfolio": "Portfolio",
+      "cv": "CV (PDF)",
+      "companyName": "Bedrijfsnaam",
+      "companyType": "Bedrijfstype",
+      "businessField": "Branche",
+      "description": "Beschrijving",
+      "website": "Website",
+      "partnerName": "Partnernaam",
+      "partnerType": "Partnertype",
+      "specialization": "Specialisatie",
+      "createdAt": "Aangemaakt",
+      "updatedAt": "Laatste update"
     }
   },
   "meta": {

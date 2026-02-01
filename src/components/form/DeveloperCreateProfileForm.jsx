@@ -9,6 +9,7 @@ import {
   createDeveloperProfile,
   updateDeveloperProfile,
 } from "@/api-client/developer-profile";
+import { setProfileNotice } from "@/lib/auth/auth-storage";
 import { useTranslations } from "@/providers/TranslationProvider";
 import DeveloperDetailsSection from "./developer/DeveloperDetailsSection";
 import DeveloperDocumentsSection from "./developer/DeveloperDocumentsSection";
@@ -57,6 +58,8 @@ export default function DeveloperCreateProfileForm({
 
   const {
     register,
+    watch,
+    setValue,
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
@@ -160,9 +163,8 @@ export default function DeveloperCreateProfileForm({
         locale,
       });
       setSubmitSuccess(true);
-      if (!isUpdate) {
-        router.replace(`/${locale}`);
-      }
+      setProfileNotice(t("auth.profile.successNotice"));
+      router.replace(`/${locale}`);
     } catch (error) {
       const fallbackMessage = isUpdate
         ? t("developer.profile.form.errors.update")
@@ -187,6 +189,8 @@ export default function DeveloperCreateProfileForm({
     <form className="space-y-6" onSubmit={handleSubmit(onSubmit)}>
       <DeveloperDetailsSection
         register={register}
+        watch={watch}
+        setValue={setValue}
         errors={errors}
         countries={countries}
         jobTypes={jobTypes}
