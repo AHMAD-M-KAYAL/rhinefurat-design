@@ -23,8 +23,8 @@ export default function Navbar() {
   const { data: expertiseChildren = [] } = useExpertiseNav(locale);
   const [hasToken, setHasToken] = useState(false);
   const navItems = useMemo(
-    () => buildNavItems(expertiseChildren),
-    [expertiseChildren]
+    () => buildNavItems(locale, expertiseChildren),
+    [expertiseChildren, locale]
   );
 
   const syncAuthState = useCallback(() => {
@@ -86,15 +86,15 @@ export default function Navbar() {
           >
             {t("nav.contact")}
           </Link>
-          {navItems.map((item) =>
-            item.children ? (
-              <NavMenu key={item.key} item={item} />
-            ) : (
-              <NavLink key={item.key} href="#">
-                {t(`nav.${item.key}`)}
-              </NavLink>
-            )
-          )}
+            {navItems.map((item) =>
+              item.children ? (
+                <NavMenu key={item.key} item={item} />
+              ) : (
+                <NavLink key={item.key} href={item.href || "#"}>
+                  {t(`nav.${item.key}`)}
+                </NavLink>
+              )
+            )}
         </nav>
 
         <div className="ms-auto flex items-center gap-3">

@@ -29,7 +29,12 @@
     },
     "settings": "Instellingen",
     "openMenu": "Menu openen",
-    "closeMenu": "Menu sluiten"
+    "closeMenu": "Menu sluiten",
+    "overview": "Overzicht"
+  },
+  "navPages": {
+    "defaultBody": "We bouwen deze pagina nu. Kom binnenkort terug of neem contact op om je volgende stap met RhineFurat te plannen.",
+    "detailBody": "Dit onderdeel wordt nog opgebouwd. We delen hier binnenkort meer details."
   },
   "footer": {
     "aboutBody": "RhineFurat is een Nederlands IT-bedrijf met meer dan 150 medewerkers, opgericht in 2005. We focussen op langdurige samenwerking, stabiliteit, technologie en methodologie.",

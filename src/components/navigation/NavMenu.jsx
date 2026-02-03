@@ -23,27 +23,36 @@ export default function NavMenu({ item }) {
 
   return (
     <div ref={menuRef} className="relative">
-      <button
-        onClick={toggle}
-        className="flex cursor-pointer list-none items-center gap-2 text-slate-700 transition hover:text-[#398141]"
-      >
-        <span>{t(`nav.${item.key}`)}</span>
-        <svg
-          width="12"
-          height="12"
-          viewBox="0 0 24 24"
-          fill="none"
-          aria-hidden="true"
+      <div className="flex items-center gap-2 text-slate-700">
+        <Link
+          href={item?.href || "#"}
+          className="transition hover:text-[#398141]"
         >
-          <path
-            d="m6 9 6 6 6-6"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </button>
+          <span>{t(`nav.${item.key}`)}</span>
+        </Link>
+        <button
+          type="button"
+          onClick={toggle}
+          className="rounded-full p-1 transition hover:text-[#398141]"
+          aria-label={t("nav.openMenu")}
+        >
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="m6 9 6 6 6-6"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -69,7 +78,7 @@ export default function NavMenu({ item }) {
                 return (
                   <div key={childKey} className="relative group">
                     <Link
-                      href="#"
+                      href={child?.href || item?.href || "#"}
                       className="flex w-full items-center justify-between rounded-lg px-2 py-2 text-left transition hover:bg-[#f7f700]/30 hover:text-[#398141]"
                     >
                       <span>{label}</span>

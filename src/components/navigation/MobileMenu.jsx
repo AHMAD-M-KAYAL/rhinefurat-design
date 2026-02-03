@@ -18,6 +18,7 @@ export default function MobileMenu({
   const { isOpen, open, close, setIsOpen } = useDisclosure(false);
   const isRtl = getDirection(locale) === "rtl";
   const panelSideClass = isRtl ? "rounded-r-3xl" : "rounded-l-3xl";
+  const overviewLabel = t("nav.overview");
 
   useEffect(() => {
     setIsOpen(false);
@@ -163,6 +164,15 @@ export default function MobileMenu({
                                   </svg>
                                 </summary>
                                 <div className="mt-3 space-y-2 text-sm text-slate-600 ps-4">
+                                  {item.href ? (
+                                    <Link
+                                      href={item.href}
+                                      className="block w-full rounded-lg px-2 py-2 text-start font-semibold text-slate-700 transition hover:bg-[#398141]/10 hover:text-[#398141]"
+                                      onClick={close}
+                                    >
+                                      {`${overviewLabel} ${t(`nav.${item.key}`)}`.trim()}
+                                    </Link>
+                                  ) : null}
                                   {item.children.map((child, index) => {
                                     const label =
                                       typeof child?.title === 'string' && child.title.trim()
@@ -180,7 +190,7 @@ export default function MobileMenu({
                                     return (
                                       <div key={childKey}>
                                         <Link
-                                          href="#"
+                                          href={child?.href || item?.href || "#"}
                                           className="block w-full rounded-lg px-2 py-2 text-start transition hover:bg-[#398141]/10 hover:text-[#398141]"
                                           onClick={close}
                                         >
@@ -203,7 +213,7 @@ export default function MobileMenu({
                             ) : (
                               <Link
                                 key={item.key}
-                                href="#"
+                                href={item.href || "#"}
                                 className="flex items-center justify-between rounded-2xl border border-slate-200/80 bg-white/90 px-4 py-3 text-slate-800 shadow-sm transition hover:border-[#398141]/40 hover:text-[#398141]"
                                 onClick={close}
                               >
