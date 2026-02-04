@@ -11,7 +11,11 @@ import Navbar from "@/components/site-nav/Navbar";
 import CompanyProfileForm from "@/components/company-profile/CompanyProfileForm";
 
 async function getJson(path, signal) {
-  const response = await fetch(path, { method: "GET", signal });
+  const response = await fetch(path, {
+    method: "GET",
+    signal,
+    credentials: "include",
+  });
   const contentType = response.headers.get("content-type") || "";
   const payload = contentType.includes("application/json")
     ? await response.json()
@@ -33,6 +37,7 @@ async function postJson(path, body) {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
+    credentials: "include",
   });
 
   const contentType = response.headers.get("content-type") || "";

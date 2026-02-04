@@ -1,15 +1,18 @@
-const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
-
-if (!BASE_URL) {
-  throw new Error("Missing NEXT_PUBLIC_API_BASE_URL");
+function resolveBaseUrl() {
+  const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
+  if (!baseUrl) {
+    throw new Error("Missing NEXT_PUBLIC_API_BASE_URL");
+  }
+  return baseUrl;
 }
 
 function buildUrl(endpoint = "") {
+  const baseUrl = resolveBaseUrl();
   if (/^https?:\/\//i.test(endpoint)) {
     return endpoint;
   }
 
-  const base = BASE_URL.replace(/\/+$/, "");
+  const base = baseUrl.replace(/\/+$/, "");
   const path = endpoint.replace(/^\/+/, "");
 
   return path ? `${base}/${path}` : base;

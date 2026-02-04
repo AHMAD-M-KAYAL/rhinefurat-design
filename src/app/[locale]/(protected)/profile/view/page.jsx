@@ -6,18 +6,17 @@ import { useParams, useRouter } from "next/navigation";
 import Navbar from "@/components/site-nav/Navbar";
 import { useTranslations } from "@/providers/TranslationProvider";
 import { defaultLocale, isSupportedLocale } from "@/lib/i18n/config";
-import {
-  getLoginPath,
-  getStoredRole,
-  getStoredUser,
-  getToken,
-} from "@/lib/auth/auth-storage";
+import { getLoginPath, getStoredRole, getStoredUser } from "@/lib/auth/auth-storage";
 import { normalizeCompanyProfile } from "@/lib/normalize/company-show";
 import { normalizeDeveloperProfile } from "@/lib/normalize/developer-show";
 import { normalizePartnerProfile } from "@/lib/normalize/partner-show";
 
 async function getJson(path, signal) {
-  const response = await fetch(path, { method: "GET", signal });
+  const response = await fetch(path, {
+    method: "GET",
+    signal,
+    credentials: "include",
+  });
   const contentType = response.headers.get("content-type") || "";
   const payload = contentType.includes("application/json")
     ? await response.json()
@@ -86,20 +85,6 @@ function buildDeveloperSections(profile, t) {
     });
   }
 
-  if (hasValue(profile.cvUrl)) {
-    sections.push({
-      title: t("profileView.sections.documents"),
-      items: [
-        {
-          label: t("profileView.fields.cv"),
-          value: profile.cvUrl,
-          isLink: true,
-          linkLabel: t("profileView.downloadCv"),
-        },
-      ],
-    });
-  }
-
   return sections;
 }
 
@@ -158,6 +143,27 @@ function buildPartnerSections(profile, t) {
     : [];
 }
 
+const ROLE_HANDLERS = {
+  developer: {
+    endpoint: "/api/developer/show",
+    normalize: normalizeDeveloperProfile,
+    buildSections: buildDeveloperSections,
+    editPath: (locale) => `/${locale}/developer/update-profile`,
+  },
+  company: {
+    endpoint: "/api/company/show",
+    normalize: normalizeCompanyProfile,
+    buildSections: buildCompanySections,
+    editPath: (locale) => `/${locale}/company/profile`,
+  },
+  partner: {
+    endpoint: "/api/partner/show",
+    normalize: normalizePartnerProfile,
+    buildSections: buildPartnerSections,
+    editPath: (locale) => `/${locale}/partner/update-profile`,
+  },
+};
+
 export default function ProfileViewPage() {
   const { t } = useTranslations();
   const router = useRouter();
@@ -171,46 +177,17 @@ export default function ProfileViewPage() {
   const [profileData, setProfileData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
+  const [isProfileComplete, setIsProfileComplete] = useState(true);
   const hasLoadedRef = useRef(false);
 
-  const roleConfig = useMemo(
-    () => ({
-      developer: {
-        fetchProfile: (signal) =>
-          getJson("/api/developer/show", signal).then(normalizeDeveloperProfile),
-        editPath: `/${locale}/developer/update-profile`,
-        buildSections: buildDeveloperSections,
-      },
-      company: {
-        fetchProfile: (signal) =>
-          getJson("/api/company/show", signal).then(normalizeCompanyProfile),
-        editPath: `/${locale}/company/profile`,
-        buildSections: buildCompanySections,
-      },
-      partner: {
-        fetchProfile: (signal) =>
-          getJson("/api/partner/show", signal).then(normalizePartnerProfile),
-        editPath: `/${locale}/partner/update-profile`,
-        buildSections: buildPartnerSections,
-      },
-    }),
-    [locale]
-  );
-
   useEffect(() => {
-    const token = getToken();
-    if (!token) {
+    const storedUser = getStoredUser();
+    const storedRole = getStoredRole() || storedUser?.role;
+    if (!storedRole || !ROLE_HANDLERS[storedRole]) {
       router.replace(getLoginPath(window.location.pathname));
       return;
     }
-
-    const storedUser = getStoredUser();
-    const storedRole = getStoredRole() || storedUser?.role;
-    if (!storedRole || !roleConfig[storedRole]) {
-      setError(t("profileView.errors.missingRole"));
-      setIsLoading(false);
-      return;
-    }
+    setIsProfileComplete(storedUser?.is_profile_complete === true);
 
     setRole(storedRole);
     setIsLoading(true);
@@ -218,10 +195,12 @@ export default function ProfileViewPage() {
     hasLoadedRef.current = false;
 
     const controller = new AbortController();
-    roleConfig[storedRole]
-      .fetchProfile(controller.signal)
-      .then((response) => {
-        setProfileData(response);
+    const handler = ROLE_HANDLERS[storedRole];
+
+    getJson(handler.endpoint, controller.signal)
+      .then((response) => handler.normalize(response))
+      .then((normalized) => {
+        setProfileData(normalized);
         hasLoadedRef.current = true;
       })
       .catch((err) => {
@@ -238,16 +217,14 @@ export default function ProfileViewPage() {
       });
 
     return () => controller.abort();
-  }, [locale, roleConfig, router, t]);
+  }, [router, t]);
 
   const sections = useMemo(() => {
     if (!role || !profileData) {
       return [];
     }
-    return roleConfig[role]?.buildSections(profileData, t, locale) || [];
-  }, [locale, profileData, role, roleConfig, t]);
-
-  const editPath = role ? roleConfig[role]?.editPath : `/${locale}`;
+    return ROLE_HANDLERS[role]?.buildSections(profileData, t) || [];
+  }, [profileData, role, t]);
 
   return (
     <>
@@ -267,14 +244,6 @@ export default function ProfileViewPage() {
                   {t("profileView.subtitle")}
                 </p>
               </div>
-              <button
-                type="button"
-                className="inline-flex items-center rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-[#398141]/40 hover:text-[#398141] disabled:cursor-not-allowed disabled:opacity-60"
-                onClick={() => router.push(editPath)}
-                disabled={!role || isLoading}
-              >
-                {t("profileView.editButton")}
-              </button>
             </div>
           </section>
 

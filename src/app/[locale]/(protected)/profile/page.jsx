@@ -251,7 +251,7 @@ export default function ProfilePage() {
                     type="button"
                     className="inline-flex items-center rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition hover:border-[#398141]/40 hover:text-[#398141] disabled:cursor-not-allowed disabled:opacity-60"
                     onClick={() => router.push(profileViewPath)}
-                    disabled={!canEdit}
+                    disabled={!canEdit || !isProfileComplete}
                   >
                     {t("settings.profile.viewButton")}
                   </button>
