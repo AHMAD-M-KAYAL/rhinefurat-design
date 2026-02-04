@@ -9,9 +9,51 @@ import {
   getStoredProfileComplete,
   getStoredRole,
 } from "@/lib/auth/auth-storage";
+import { normalizeCompanyFormData } from "@/lib/normalize/company.normalize";
 import { useTranslations } from "@/providers/TranslationProvider";
-import Navbar from "@/components/navigation/Navbar";
-import CompanyCreateProfileForm from "@/components/form/CompanyCreateProfileForm";
+import Navbar from "@/components/site-nav/Navbar";
+import CompanyProfileForm from "@/components/company-profile/CompanyProfileForm";
+
+async function getJson(path, signal) {
+  const response = await fetch(path, { method: "GET", signal });
+  const contentType = response.headers.get("content-type") || "";
+  const payload = contentType.includes("application/json")
+    ? await response.json()
+    : await response.text();
+
+  if (!response.ok) {
+    const message =
+      typeof payload === "string"
+        ? payload
+        : payload?.message || payload?.error || "Request failed.";
+    throw new Error(message);
+  }
+
+  return payload;
+}
+
+async function postJson(path, body) {
+  const response = await fetch(path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+
+  const contentType = response.headers.get("content-type") || "";
+  const payload = contentType.includes("application/json")
+    ? await response.json()
+    : await response.text();
+
+  if (!response.ok) {
+    const message =
+      typeof payload === "string"
+        ? payload
+        : payload?.message || payload?.error || "Request failed.";
+    throw new Error(message);
+  }
+
+  return payload;
+}
 
 export default function CompleteProfilePage() {
   const [notice, setNotice] = useState("");
@@ -23,6 +65,9 @@ export default function CompleteProfilePage() {
       ? params.locale
       : defaultLocale;
   const [isReady, setIsReady] = useState(false);
+  const [formData, setFormData] = useState({ countries: [], companyTypes: [] });
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
 
   useEffect(() => {
     const storedNotice = getProfileNotice();
@@ -33,20 +78,60 @@ export default function CompleteProfilePage() {
   }, []);
 
   useEffect(() => {
+    let isActive = true;
+    const controller = new AbortController();
+
     const role = getStoredRole();
     if (role !== "company") {
       router.replace(`/${locale}`);
-      return;
+      return () => controller.abort();
     }
     const isProfileComplete = getStoredProfileComplete();
     if (isProfileComplete) {
       router.replace(`/${locale}`);
-      return;
+      return () => controller.abort();
     }
-    setIsReady(true);
+
+    async function loadFormData() {
+      setIsLoading(true);
+      setLoadError("");
+
+      try {
+        const [countriesResponse, typesResponse] = await Promise.all([
+          getJson("/api/countries", controller.signal),
+          getJson("/api/company-type", controller.signal),
+        ]);
+        if (!isActive) {
+          return;
+        }
+        setFormData(
+          normalizeCompanyFormData({
+            countries: countriesResponse.data.data,
+            companyTypes: typesResponse.data,
+          })
+        );
+      } catch (error) {
+        if (!isActive) {
+          return;
+        }
+        setLoadError(error?.message || t("company.profile.page.loadError"));
+      } finally {
+        if (isActive) {
+          setIsLoading(false);
+          setIsReady(true);
+        }
+      }
+    }
+
+    loadFormData();
+
+    return () => {
+      isActive = false;
+      controller.abort();
+    };
   }, [locale, router]);
 
-  if (!isReady) {
+  if (!isReady || isLoading) {
     return (
       <div className="flex min-h-screen items-center justify-center text-sm text-emerald-700">
         {t("auth.session.checking")}
@@ -78,11 +163,15 @@ export default function CompleteProfilePage() {
           </div>
 
           <div className="rounded-3xl border border-[#398141]/12 bg-white/90 p-6 shadow-[0_12px_30px_rgba(15,26,20,0.08)]">
-            <CompanyCreateProfileForm />
+            <CompanyProfileForm
+              formData={formData}
+              isLoading={isLoading}
+              loadError={loadError}
+              onSubmitProfile={(payload) => postJson("/api/company/store", payload)}
+            />
           </div>
         </div>
       </main>
     </>
   );
 }
-

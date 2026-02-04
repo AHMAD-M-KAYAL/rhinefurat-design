@@ -3,7 +3,6 @@ import { defaultLocale, isSupportedLocale } from "@/lib/i18n/config";
 export const AUTH_TOKEN_KEY = "auth_token";
 export const AUTH_USER_KEY = "auth_user";
 export const PENDING_EMAIL_KEY = "pending_verification_email";
-export const REGISTER_RESPONSE_KEY = "register_response";
 export const OTP_NOTICE_KEY = "otp_notice";
 export const PROFILE_NOTICE_KEY = "profile_notice";
 export const AUTH_EVENT = "auth:changed";
@@ -78,28 +77,9 @@ export function getStoredUser() {
   }
 }
 
-export function normalizeProfileComplete(value) {
-  if (typeof value === "boolean") {
-    return value;
-  }
-  if (typeof value === "number") {
-    return value === 1;
-  }
-  if (typeof value === "string") {
-    const normalized = value.trim().toLowerCase();
-    if (normalized === "true" || normalized === "1" || normalized === "yes") {
-      return true;
-    }
-    if (normalized === "false" || normalized === "0" || normalized === "no") {
-      return false;
-    }
-  }
-  return false;
-}
-
 export function getStoredProfileComplete() {
   const user = getStoredUser();
-  return normalizeProfileComplete(user?.is_profile_complete);
+  return user?.is_profile_complete === true;
 }
 
 export function getStoredRole() {
@@ -133,31 +113,6 @@ export function clearPendingEmail() {
   removeStorage(PENDING_EMAIL_KEY);
 }
 
-export function setRegisterResponse(response) {
-  if (!response) {
-    return;
-  }
-
-  writeStorage(REGISTER_RESPONSE_KEY, JSON.stringify(response));
-}
-
-export function getRegisterResponse() {
-  const raw = readStorage(REGISTER_RESPONSE_KEY);
-
-  if (!raw) {
-    return null;
-  }
-
-  try {
-    return JSON.parse(raw);
-  } catch (error) {
-    return null;
-  }
-}
-
-export function clearRegisterResponse() {
-  removeStorage(REGISTER_RESPONSE_KEY);
-}
 
 export function setOtpNotice(message) {
   if (message) {
@@ -191,7 +146,6 @@ export function clearAuthStorage() {
   clearToken();
   clearStoredUser();
   clearPendingEmail();
-  clearRegisterResponse();
   clearOtpNotice();
   clearProfileNotice();
 }

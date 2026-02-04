@@ -7,9 +7,51 @@ import {
   getStoredProfileComplete,
   getStoredRole,
 } from "@/lib/auth/auth-storage";
+import { normalizeEntityTypes } from "@/lib/normalize/entity-type";
 import { useTranslations } from "@/providers/TranslationProvider";
-import Navbar from "@/components/navigation/Navbar";
-import PartnerProfileForm from "@/components/form/PartnerProfileForm";
+import Navbar from "@/components/site-nav/Navbar";
+import PartnerProfileForm from "@/components/partner-profile/PartnerProfileForm";
+
+async function getJson(path, signal) {
+  const response = await fetch(path, { method: "GET", signal });
+  const contentType = response.headers.get("content-type") || "";
+  const payload = contentType.includes("application/json")
+    ? await response.json()
+    : await response.text();
+
+  if (!response.ok) {
+    const message =
+      typeof payload === "string"
+        ? payload
+        : payload?.message || payload?.error || "Request failed.";
+    throw new Error(message);
+  }
+
+  return payload;
+}
+
+async function postJson(path, body) {
+  const response = await fetch(path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+
+  const contentType = response.headers.get("content-type") || "";
+  const payload = contentType.includes("application/json")
+    ? await response.json()
+    : await response.text();
+
+  if (!response.ok) {
+    const message =
+      typeof payload === "string"
+        ? payload
+        : payload?.message || payload?.error || "Request failed.";
+    throw new Error(message);
+  }
+
+  return payload;
+}
 
 export default function PartnerCreateProfilePage() {
   const router = useRouter();
@@ -20,6 +62,9 @@ export default function PartnerCreateProfilePage() {
       ? params.locale
       : defaultLocale;
   const [isReady, setIsReady] = useState(false);
+  const [entityTypes, setEntityTypes] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
 
   useEffect(() => {
     const role = getStoredRole();
@@ -34,6 +79,46 @@ export default function PartnerCreateProfilePage() {
     }
     setIsReady(true);
   }, [locale, router]);
+
+  useEffect(() => {
+    if (!isReady) {
+      return;
+    }
+
+    let isActive = true;
+    const controller = new AbortController();
+
+    setIsLoading(true);
+    setLoadError("");
+
+    getJson("/api/entity-type", controller.signal)
+      .then((response) => {
+        if (!isActive) {
+          return;
+        }
+        setEntityTypes(normalizeEntityTypes(response));
+      })
+      .catch((error) => {
+        if (!isActive) {
+          return;
+        }
+        setEntityTypes([]);
+        setLoadError(
+          error?.message || t("partner.profile.update.loadError")
+        );
+      })
+      .finally(() => {
+        if (!isActive) {
+          return;
+        }
+        setIsLoading(false);
+      });
+
+    return () => {
+      isActive = false;
+      controller.abort();
+    };
+  }, [isReady, t]);
 
   if (!isReady) {
     return (
@@ -70,7 +155,13 @@ export default function PartnerCreateProfilePage() {
           </div>
 
           <div className="rounded-3xl border border-[#398141]/12 bg-white/90 p-6 shadow-[0_12px_30px_rgba(15,26,20,0.08)]">
-            <PartnerProfileForm mode="create" />
+            <PartnerProfileForm
+              mode="create"
+              entityTypes={entityTypes}
+              isLoading={isLoading}
+              loadError={loadError}
+              onSubmitProfile={(payload) => postJson("/api/partner/store", payload)}
+            />
           </div>
         </div>
       </main>

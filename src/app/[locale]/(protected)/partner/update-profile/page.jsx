@@ -7,11 +7,52 @@ import {
   getStoredProfileComplete,
   getStoredRole,
 } from "@/lib/auth/auth-storage";
-import { fetchPartnerProfile } from "@/api-client/partner-profile";
-import { buildPartnerProfilePrefill } from "@/lib/partner/profile-utils";
+import { normalizeEntityTypes } from "@/lib/normalize/entity-type";
+import { normalizePartnerProfile } from "@/lib/normalize/partner-show";
 import { useTranslations } from "@/providers/TranslationProvider";
-import Navbar from "@/components/navigation/Navbar";
-import PartnerProfileForm from "@/components/form/PartnerProfileForm";
+import Navbar from "@/components/site-nav/Navbar";
+import PartnerProfileForm from "@/components/partner-profile/PartnerProfileForm";
+
+async function getJson(path) {
+  const response = await fetch(path, { method: "GET" });
+  const contentType = response.headers.get("content-type") || "";
+  const payload = contentType.includes("application/json")
+    ? await response.json()
+    : await response.text();
+
+  if (!response.ok) {
+    const message =
+      typeof payload === "string"
+        ? payload
+        : payload?.message || payload?.error || "Request failed.";
+    throw new Error(message);
+  }
+
+  return payload;
+}
+
+async function postJson(path, body) {
+  const response = await fetch(path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+
+  const contentType = response.headers.get("content-type") || "";
+  const payload = contentType.includes("application/json")
+    ? await response.json()
+    : await response.text();
+
+  if (!response.ok) {
+    const message =
+      typeof payload === "string"
+        ? payload
+        : payload?.message || payload?.error || "Request failed.";
+    throw new Error(message);
+  }
+
+  return payload;
+}
 
 export default function PartnerUpdateProfilePage() {
   const router = useRouter();
@@ -25,6 +66,7 @@ export default function PartnerUpdateProfilePage() {
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
   const [prefill, setPrefill] = useState({ values: {} });
+  const [entityTypes, setEntityTypes] = useState([]);
 
   useEffect(() => {
     let isActive = true;
@@ -44,13 +86,23 @@ export default function PartnerUpdateProfilePage() {
       setLoadError("");
 
       try {
-        const response = await fetchPartnerProfile(locale);
+        const [response, entityTypesResponse] = await Promise.all([
+          getJson("/api/partner/show"),
+          getJson("/api/entity-type"),
+        ]);
         if (!isActive) {
           return;
         }
-        const data = response?.data?.data ?? response?.data ?? response ?? {};
-        const prefillData = buildPartnerProfilePrefill(data);
-        setPrefill(prefillData);
+        const profile = normalizePartnerProfile(response);
+        setEntityTypes(normalizeEntityTypes(entityTypesResponse));
+        setPrefill({
+          values: {
+            name: profile.name,
+            type: profile.type,
+            description: profile.description,
+            specialization: profile.specialization,
+          },
+        });
       } catch (error) {
         if (!isActive) {
           return;
@@ -116,6 +168,12 @@ export default function PartnerUpdateProfilePage() {
               <PartnerProfileForm
                 mode="update"
                 initialValues={prefill.values}
+                entityTypes={entityTypes}
+                isLoading={isLoading}
+                loadError={loadError}
+                onSubmitProfile={(payload) =>
+                  postJson("/api/partner/update", payload)
+                }
               />
             )}
           </div>

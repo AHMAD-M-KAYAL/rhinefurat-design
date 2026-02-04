@@ -3,154 +3,70 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import Navbar from "@/components/navigation/Navbar";
+import Navbar from "@/components/site-nav/Navbar";
 import { useTranslations } from "@/providers/TranslationProvider";
-import {
-  defaultLocale,
-  isSupportedLocale,
-} from "@/lib/i18n/config";
+import { defaultLocale, isSupportedLocale } from "@/lib/i18n/config";
 import {
   getLoginPath,
   getStoredRole,
   getStoredUser,
   getToken,
 } from "@/lib/auth/auth-storage";
-import { fetchDeveloperProfile } from "@/api-client/developer-profile";
-import { fetchCompanyProfile } from "@/api-client/company-profile";
-import { fetchPartnerProfile } from "@/api-client/partner-profile";
+import { normalizeCompanyProfile } from "@/lib/normalize/company-show";
+import { normalizeDeveloperProfile } from "@/lib/normalize/developer-show";
+import { normalizePartnerProfile } from "@/lib/normalize/partner-show";
 
-function resolveRoleProfile(payload, candidates) {
-  if (!payload || typeof payload !== "object") {
-    return null;
+async function getJson(path, signal) {
+  const response = await fetch(path, { method: "GET", signal });
+  const contentType = response.headers.get("content-type") || "";
+  const payload = contentType.includes("application/json")
+    ? await response.json()
+    : await response.text();
+
+  if (!response.ok) {
+    const message =
+      typeof payload === "string"
+        ? payload
+        : payload?.message || payload?.error || "Request failed.";
+    throw new Error(message);
   }
 
-  return (
-    candidates.find(
-      (candidate) =>
-        candidate && typeof candidate === "object" && !Array.isArray(candidate)
-    ) || null
-  );
-}
-
-function normalizeText(value) {
-  if (value === undefined || value === null) {
-    return "";
-  }
-  if (typeof value === "object") {
-    return (
-      value?.name ??
-      value?.label ??
-      value?.title ??
-      value?.value ??
-      ""
-    );
-  }
-  return String(value).trim();
+  return payload;
 }
 
 function hasValue(value) {
-  if (Array.isArray(value)) {
-    return value.length > 0;
-  }
   return value !== undefined && value !== null && String(value).trim() !== "";
 }
 
 function buildDeveloperSections(profile, t) {
-  const source = resolveRoleProfile(profile, [
-    profile?.developer_profile,
-    profile?.developerProfile,
-    profile?.developer,
-    profile?.profile,
-    profile?.data?.profile,
-    profile?.data?.developer,
-    profile?.data,
-    profile,
-  ]);
-
-  if (!source) {
-    return [];
-  }
-
-  const countryName =
-    source?.country?.name ||
-    source?.country?.label ||
-    source?.country?.title ||
-    source?.country_name;
-
-  const cvUrl =
-    source?.pdf_url ||
-    source?.cv_url ||
-    source?.resume_url ||
-    source?.pdf ||
-    source?.cv;
+  const details = [
+    { label: t("profileView.fields.firstName"), value: profile.firstName },
+    { label: t("profileView.fields.lastName"), value: profile.lastName },
+    { label: t("profileView.fields.jobTitle"), value: profile.jobTitle },
+    {
+      label: t("profileView.fields.expertiseLevel"),
+      value: profile.expertiseLevel,
+    },
+    { label: t("profileView.fields.jobType"), value: profile.jobType },
+    { label: t("profileView.fields.country"), value: profile.countryName },
+    { label: t("profileView.fields.city"), value: profile.city },
+  ].filter((item) => hasValue(item.value));
 
   const links = [
     {
       label: t("profileView.fields.github"),
-      value: source?.github,
+      value: profile.github,
       isLink: true,
     },
     {
       label: t("profileView.fields.linkedin"),
-      value: source?.linkedin,
+      value: profile.linkedin,
       isLink: true,
     },
     {
       label: t("profileView.fields.portfolio"),
-      value: source?.portfolio,
+      value: profile.portfolio,
       isLink: true,
-    },
-  ].filter((item) => hasValue(item.value));
-
-  const expertises = Array.isArray(source?.expertises)
-    ? source.expertises
-    : Array.isArray(source?.expertise)
-    ? source.expertise
-    : [];
-
-  const expertiseItems = expertises
-    .map((item) => {
-      const title =
-        item?.expertise?.title ||
-        item?.expertise?.name ||
-        item?.title ||
-        item?.name ||
-        item?.label;
-      const technologies = Array.isArray(item?.technologies)
-        ? item.technologies
-        : Array.isArray(item?.technology)
-        ? item.technology
-        : [];
-      const techLabels = technologies
-        .map(
-          (tech) =>
-            tech?.title ||
-            tech?.name ||
-            tech?.label ||
-            tech?.value ||
-            null
-        )
-        .filter((tech) => tech);
-      if (!title) {
-        return null;
-      }
-      return { title, technologies: techLabels };
-    })
-    .filter(Boolean);
-
-  const details = [
-    { label: t("profileView.fields.firstName"), value: source?.first_name },
-    { label: t("profileView.fields.lastName"), value: source?.last_name },
-    { label: t("profileView.fields.jobTitle"), value: source?.job_title },
-    {
-      label: t("profileView.fields.expertiseLevel"),
-      value: source?.expertise_level?.label || source?.expertise_level,
-    },
-    { label: t("profileView.fields.country"), value: countryName },
-    { label: t("profileView.fields.city"), value: source?.city },
-    {
-      label: t("profileView.fields.jobType"),
-      value: source?.job_type?.label || source?.job_type,
     },
   ].filter((item) => hasValue(item.value));
 
@@ -170,13 +86,13 @@ function buildDeveloperSections(profile, t) {
     });
   }
 
-  if (hasValue(cvUrl)) {
+  if (hasValue(profile.cvUrl)) {
     sections.push({
       title: t("profileView.sections.documents"),
       items: [
         {
           label: t("profileView.fields.cv"),
-          value: cvUrl,
+          value: profile.cvUrl,
           isLink: true,
           linkLabel: t("profileView.downloadCv"),
         },
@@ -184,74 +100,23 @@ function buildDeveloperSections(profile, t) {
     });
   }
 
-  if (expertiseItems.length > 0) {
-    sections.push({
-      title: t("profileView.sections.expertise"),
-      items: expertiseItems,
-      isExpertiseList: true,
-    });
-  }
-
   return sections;
 }
 
-function resolveCompanyUser(payload) {
-  return (
-    payload?.data?.data?.user ??
-    payload?.data?.user ??
-    payload?.user ??
-    payload?.data?.data?.profile?.user ??
-    payload?.data?.profile?.user ??
-    null
-  );
-}
-
-function buildCompanySections(profile, t, locale) {
-  const source = resolveRoleProfile(profile, [
-    profile?.company_profile,
-    profile?.companyProfile,
-    profile?.company,
-    profile?.profile,
-    profile?.data?.profile,
-    profile?.data?.company,
-    profile?.data?.data?.profile,
-    profile?.data?.data?.company,
-    profile?.data?.data,
-    profile?.data,
-    profile,
-  ]);
-
-  if (!source) {
-    return [];
-  }
-
-  const user = resolveCompanyUser(profile) || source?.user || null;
-  const roleLabel = user?.role ? t(`auth.roles.${user.role}`) : "";
-  const countryName =
-    source?.country?.name ||
-    source?.country?.label ||
-    source?.country?.title ||
-    source?.country_name;
-  const createdAtLabel = formatDateTime(source?.created_at, locale);
-  const updatedAtLabel = formatDateTime(source?.updated_at, locale);
-
+function buildCompanySections(profile, t) {
+  const roleLabel = profile.user.role ? t(`auth.roles.${profile.user.role}`) : "";
   const fields = [
-    { label: t("profileView.fields.email"), value: user?.email },
-    { label: t("profileView.fields.phone"), value: user?.phone_number },
+    { label: t("profileView.fields.email"), value: profile.user.email },
+    { label: t("profileView.fields.phone"), value: profile.user.phone },
     { label: t("profileView.fields.role"), value: roleLabel },
-    { label: t("profileView.fields.companyName"), value: source?.name },
-    {
-      label: t("profileView.fields.companyType"),
-      value: normalizeText(source?.type) || normalizeText(source?.company_type),
-    },
+    { label: t("profileView.fields.companyName"), value: profile.name },
+    { label: t("profileView.fields.companyType"), value: profile.type },
     {
       label: t("profileView.fields.businessField"),
-      value: source?.busnesis_field || source?.business_field,
+      value: profile.businessField,
     },
-    { label: t("profileView.fields.country"), value: countryName },
-    { label: t("profileView.fields.city"), value: source?.city },
-    { label: t("profileView.fields.createdAt"), value: createdAtLabel },
-    { label: t("profileView.fields.updatedAt"), value: updatedAtLabel },
+    { label: t("profileView.fields.country"), value: profile.countryName },
+    { label: t("profileView.fields.city"), value: profile.city },
   ].filter((item) => hasValue(item.value));
 
   return fields.length > 0
@@ -264,86 +129,23 @@ function buildCompanySections(profile, t, locale) {
     : [];
 }
 
-function formatDateTime(value, locale) {
-  if (!value) {
-    return "";
-  }
-
-  const date = value instanceof Date ? value : new Date(value);
-  if (Number.isNaN(date.getTime())) {
-    return "";
-  }
-
-  try {
-    return new Intl.DateTimeFormat(locale || undefined, {
-      dateStyle: "medium",
-      timeStyle: "short",
-    }).format(date);
-  } catch (error) {
-    return date.toLocaleString();
-  }
-}
-
-function resolvePartnerUser(payload) {
-  return (
-    payload?.data?.data?.user ??
-    payload?.data?.user ??
-    payload?.user ??
-    payload?.data?.data?.profile?.user ??
-    payload?.data?.profile?.user ??
-    null
-  );
-}
-
-function buildPartnerSections(profile, t, locale) {
-  const source = resolveRoleProfile(profile, [
-    profile?.partner_profile,
-    profile?.partnerProfile,
-    profile?.partner,
-    profile?.profile,
-    profile?.data?.profile,
-    profile?.data?.partner,
-    profile?.data?.data?.profile,
-    profile?.data?.data?.partner,
-    profile?.data?.data,
-    profile?.data,
-    profile,
-  ]);
-
-  if (!source) {
-    return [];
-  }
-
-  const user = resolvePartnerUser(profile) || source?.user || null;
-  const roleLabel = user?.role ? t(`auth.roles.${user.role}`) : "";
-  const createdAtLabel = formatDateTime(source?.created_at, locale);
-  const updatedAtLabel = formatDateTime(source?.updated_at, locale);
-  const countryName =
-    source?.country?.name ||
-    source?.country?.label ||
-    source?.country?.title ||
-    source?.country_name;
-
+function buildPartnerSections(profile, t) {
+  const roleLabel = profile.user.role ? t(`auth.roles.${profile.user.role}`) : "";
   const fields = [
-    { label: t("profileView.fields.email"), value: user?.email },
-    { label: t("profileView.fields.phone"), value: user?.phone_number },
+    { label: t("profileView.fields.email"), value: profile.user.email },
+    { label: t("profileView.fields.phone"), value: profile.user.phone },
     { label: t("profileView.fields.role"), value: roleLabel },
-    { label: t("profileView.fields.partnerName"), value: source?.name },
-    {
-      label: t("profileView.fields.partnerType"),
-      value: normalizeText(source?.type) || normalizeText(source?.entity_type),
-    },
+    { label: t("profileView.fields.partnerName"), value: profile.name },
+    { label: t("profileView.fields.partnerType"), value: profile.type },
     {
       label: t("profileView.fields.specialization"),
-      value: source?.Specialization || source?.specialization,
+      value: profile.specialization,
     },
     {
       label: t("profileView.fields.description"),
-      value: source?.description,
+      value: profile.description,
     },
-    { label: t("profileView.fields.country"), value: countryName },
-    { label: t("profileView.fields.createdAt"), value: createdAtLabel },
-    { label: t("profileView.fields.updatedAt"), value: updatedAtLabel },
+    { label: t("profileView.fields.country"), value: profile.countryName },
   ].filter((item) => hasValue(item.value));
 
   return fields.length > 0
@@ -374,21 +176,21 @@ export default function ProfileViewPage() {
   const roleConfig = useMemo(
     () => ({
       developer: {
-        fetchProfile: fetchDeveloperProfile,
+        fetchProfile: (signal) =>
+          getJson("/api/developer/show", signal).then(normalizeDeveloperProfile),
         editPath: `/${locale}/developer/update-profile`,
-        completePath: `/${locale}/developer/create-profile`,
         buildSections: buildDeveloperSections,
       },
       company: {
-        fetchProfile: fetchCompanyProfile,
+        fetchProfile: (signal) =>
+          getJson("/api/company/show", signal).then(normalizeCompanyProfile),
         editPath: `/${locale}/company/profile`,
-        completePath: `/${locale}/complete-profile`,
         buildSections: buildCompanySections,
       },
       partner: {
-        fetchProfile: fetchPartnerProfile,
+        fetchProfile: (signal) =>
+          getJson("/api/partner/show", signal).then(normalizePartnerProfile),
         editPath: `/${locale}/partner/update-profile`,
-        completePath: `/${locale}/partner/create-profile`,
         buildSections: buildPartnerSections,
       },
     }),
@@ -417,7 +219,7 @@ export default function ProfileViewPage() {
 
     const controller = new AbortController();
     roleConfig[storedRole]
-      .fetchProfile(locale, controller.signal)
+      .fetchProfile(controller.signal)
       .then((response) => {
         setProfileData(response);
         hasLoadedRef.current = true;
@@ -518,60 +320,32 @@ export default function ProfileViewPage() {
                   {section.title}
                 </h2>
 
-                {section.isExpertiseList ? (
-                  <div className="mt-4 space-y-4">
-                    {section.items.map((item) => (
-                      <div
-                        key={item.title}
-                        className="rounded-2xl border border-slate-100 bg-slate-50/80 px-4 py-4"
-                      >
-                        <p className="text-sm font-semibold text-slate-800">
-                          {item.title}
+                <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                  {section.items.map((item) => (
+                    <div
+                      key={item.label}
+                      className="rounded-2xl border border-slate-100 bg-slate-50/80 px-4 py-4"
+                    >
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-slate-400">
+                        {item.label}
+                      </p>
+                      {item.isLink ? (
+                        <a
+                          href={item.value}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-[#2f6a35] underline-offset-4 hover:underline"
+                        >
+                          {item.linkLabel || item.value}
+                        </a>
+                      ) : (
+                        <p className="mt-2 text-sm font-semibold text-slate-900">
+                          {item.value}
                         </p>
-                        {Array.isArray(item.technologies) &&
-                          item.technologies.length > 0 && (
-                            <div className="mt-2 flex flex-wrap gap-2">
-                              {item.technologies.map((tech) => (
-                                <span
-                                  key={`${item.title}-${tech}`}
-                                  className="rounded-full border border-[#398141]/20 bg-white px-3 py-1 text-xs font-semibold text-[#2f6a35]"
-                                >
-                                  {tech}
-                                </span>
-                              ))}
-                            </div>
-                          )}
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                    {section.items.map((item) => (
-                      <div
-                        key={item.label}
-                        className="rounded-2xl border border-slate-100 bg-slate-50/80 px-4 py-4"
-                      >
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-slate-400">
-                          {item.label}
-                        </p>
-                        {item.isLink ? (
-                          <a
-                            href={item.value}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-[#2f6a35] underline-offset-4 hover:underline"
-                          >
-                            {item.linkLabel || item.value}
-                          </a>
-                        ) : (
-                          <p className="mt-2 text-sm font-semibold text-slate-900">
-                            {item.value}
-                          </p>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                )}
+                      )}
+                    </div>
+                  ))}
+                </div>
               </section>
             ))}
 

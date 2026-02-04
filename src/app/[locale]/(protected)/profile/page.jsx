@@ -17,11 +17,45 @@ import {
   getStoredRole,
   getStoredUser,
 } from "@/lib/auth/auth-storage";
-import { logoutUser } from "@/lib/auth/auth-api";
-import { deleteDeveloperProfile } from "@/api-client/developer-profile";
-import Navbar from "@/components/navigation/Navbar";
-import LanguageSwitcher from "@/components/navigation/LanguageSwitcher";
+import Navbar from "@/components/site-nav/Navbar";
+import LanguageSwitcher from "@/components/site-nav/LanguageSwitcher";
 import { useTranslations } from "@/providers/TranslationProvider";
+
+async function postJsonAllowError(path, body) {
+  const response = await fetch(path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body ?? {}),
+  });
+
+  const contentType = response.headers.get("content-type") || "";
+  return contentType.includes("application/json")
+    ? await response.json()
+    : await response.text();
+}
+
+async function postJson(path, body) {
+  const response = await fetch(path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body ?? {}),
+  });
+
+  const contentType = response.headers.get("content-type") || "";
+  const payload = contentType.includes("application/json")
+    ? await response.json()
+    : await response.text();
+
+  if (!response.ok) {
+    const message =
+      typeof payload === "string"
+        ? payload
+        : payload?.message || payload?.error || "Request failed.";
+    throw new Error(message);
+  }
+
+  return payload;
+}
 
 export default function ProfilePage() {
   const router = useRouter();
@@ -104,7 +138,7 @@ export default function ProfilePage() {
   const handleLogout = async () => {
     setIsLoggingOut(true);
     try {
-      await logoutUser();
+      await postJsonAllowError("/api/logout", {});
     } catch (error) {
       // Ignore logout failures; proceed with local cleanup.
     } finally {
@@ -154,7 +188,7 @@ export default function ProfilePage() {
     setDeleteError("");
     setIsDeleting(true);
     try {
-      await deleteDeveloperProfile({ locale });
+      await postJson("/api/developer/delete", {});
       clearAuthStorage();
       setIsDeleteDialogOpen(false);
       router.push(`/${locale}`);

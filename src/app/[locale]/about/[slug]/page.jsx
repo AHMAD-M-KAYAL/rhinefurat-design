@@ -1,4 +1,4 @@
-import NavigationPageLayout from "@/components/pages/NavigationPageLayout";
+import NavigationPageLayout from "@/components/page-layouts/NavigationPageLayout";
 import { getServerTranslations } from "@/lib/i18n/server-translations";
 
 function formatLabel(value) {

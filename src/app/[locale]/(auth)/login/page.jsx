@@ -1,6 +1,6 @@
-import AuthShell from "@/components/form/AuthShell";
-import LoginForm from "@/components/form/LoginForm";
-import Navbar from "@/components/navigation/Navbar";
+import AuthShell from "@/components/auth/AuthShell";
+import LoginForm from "@/components/auth/LoginForm";
+import Navbar from "@/components/site-nav/Navbar";
 
 export default function LoginPage() {
   return (
@@ -15,4 +15,3 @@ export default function LoginPage() {
     </>
   );
 }
-

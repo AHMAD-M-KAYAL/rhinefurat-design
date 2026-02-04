@@ -3,43 +3,52 @@
 import { useEffect, useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { defaultLocale, isSupportedLocale } from "@/lib/i18n/config";
-import {
-  getStoredRole,
-  getStoredUser,
-  normalizeProfileComplete,
-  setStoredUser,
-} from "@/lib/auth/auth-storage";
-import { fetchCompanyProfile } from "@/api-client/company-profile";
-import { buildCompanyProfilePrefill } from "@/lib/company/profile-utils";
+import { getStoredProfileComplete, getStoredRole } from "@/lib/auth/auth-storage";
+import { normalizeCompanyProfile } from "@/lib/normalize/company-show";
+import { normalizeCompanyFormData } from "@/lib/normalize/company.normalize";
 import { useTranslations } from "@/providers/TranslationProvider";
-import Navbar from "@/components/navigation/Navbar";
-import CompanyCreateProfileForm from "@/components/form/CompanyCreateProfileForm";
+import Navbar from "@/components/site-nav/Navbar";
+import CompanyProfileForm from "@/components/company-profile/CompanyProfileForm";
 
-function resolveProfileComplete(response) {
-  return (
-    response?.data?.data?.user?.is_profile_complete ??
-    response?.data?.user?.is_profile_complete ??
-    response?.user?.is_profile_complete ??
-    response?.data?.is_profile_complete ??
-    response?.is_profile_complete ??
-    response?.data?.profile_complete ??
-    response?.profile_complete ??
-    null
-  );
+async function getJson(path, signal) {
+  const response = await fetch(path, { method: "GET", signal });
+  const contentType = response.headers.get("content-type") || "";
+  const payload = contentType.includes("application/json")
+    ? await response.json()
+    : await response.text();
+
+  if (!response.ok) {
+    const message =
+      typeof payload === "string"
+        ? payload
+        : payload?.message || payload?.error || "Request failed.";
+    throw new Error(message);
+  }
+
+  return payload;
 }
 
-function inferProfileComplete(values) {
-  if (!values || typeof values !== "object") {
-    return false;
+async function postJson(path, body) {
+  const response = await fetch(path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+
+  const contentType = response.headers.get("content-type") || "";
+  const payload = contentType.includes("application/json")
+    ? await response.json()
+    : await response.text();
+
+  if (!response.ok) {
+    const message =
+      typeof payload === "string"
+        ? payload
+        : payload?.message || payload?.error || "Request failed.";
+    throw new Error(message);
   }
-  return Boolean(
-    values.name &&
-      values.type &&
-      values.busnesis_field &&
-      values.description &&
-      values.country_id &&
-      values.city
-  );
+
+  return payload;
 }
 
 export default function CompanyProfilePage() {
@@ -54,7 +63,8 @@ export default function CompanyProfilePage() {
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
   const [prefill, setPrefill] = useState({ values: {} });
-  const [profileComplete, setProfileComplete] = useState(false);
+  const [formData, setFormData] = useState({ countries: [], companyTypes: [] });
+  const [profileComplete] = useState(getStoredProfileComplete());
 
   const statusLabel = useMemo(
     () =>
@@ -81,25 +91,30 @@ export default function CompanyProfilePage() {
       setLoadError("");
 
       try {
-        const response = await fetchCompanyProfile(locale, controller.signal);
+        const [profileResponse, countriesResponse, typesResponse] = await Promise.all([
+          getJson("/api/company/show", controller.signal),
+          getJson("/api/countries", controller.signal),
+          getJson("/api/company-type", controller.signal),
+        ]);
         if (!isActive) {
           return;
         }
-        const data = response?.data?.data ?? response?.data ?? response ?? {};
-        const prefillData = buildCompanyProfilePrefill(data);
-        setPrefill(prefillData);
-
-        const profileCompleteValue = resolveProfileComplete(response);
-        const normalizedComplete =
-          profileCompleteValue === null || profileCompleteValue === undefined
-            ? inferProfileComplete(prefillData.values)
-            : normalizeProfileComplete(profileCompleteValue);
-        setProfileComplete(normalizedComplete);
-
-        const storedUser = getStoredUser();
-        setStoredUser({
-          ...(storedUser && typeof storedUser === "object" ? storedUser : {}),
-          is_profile_complete: normalizedComplete,
+        const profile = normalizeCompanyProfile(profileResponse);
+        const normalizedFormData = normalizeCompanyFormData({
+          countries: countriesResponse.data.data,
+          companyTypes: typesResponse.data,
+        });
+        setFormData(normalizedFormData);
+        setPrefill({
+          values: {
+            name: profile.name,
+            type: profile.type,
+            busnesis_field: profile.businessField,
+            description: profile.description,
+            website: profile.website ?? "",
+            country_id: profile.countryId,
+            city: profile.city,
+          },
         });
       } catch (error) {
         if (!isActive) {
@@ -169,10 +184,13 @@ export default function CompanyProfilePage() {
                 {loadError}
               </div>
             ) : (
-              <CompanyCreateProfileForm
+              <CompanyProfileForm
                 mode="update"
                 initialValues={prefill.values}
-                redirectPath={`/${locale}/dashboard`}
+                formData={formData}
+                isLoading={isLoading}
+                loadError={loadError}
+                onSubmitProfile={(payload) => postJson("/api/company/update", payload)}
               />
             )}
           </div>

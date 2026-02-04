@@ -4,9 +4,53 @@ import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { defaultLocale, isSupportedLocale } from "@/lib/i18n/config";
 import { getStoredProfileComplete, getStoredRole } from "@/lib/auth/auth-storage";
+import { normalizeCountries } from "@/lib/normalize/countries";
+import { normalizeJobTypes } from "@/lib/normalize/job-type";
+import { normalizeExpertiseLevels } from "@/lib/normalize/expertise-level";
+import { normalizeExpertiseIndexNav } from "@/lib/normalize/expertise-index-nav";
 import { useTranslations } from "@/providers/TranslationProvider";
-import Navbar from "@/components/navigation/Navbar";
-import DeveloperCreateProfileForm from "@/components/form/DeveloperCreateProfileForm";
+import Navbar from "@/components/site-nav/Navbar";
+import ProfileForm from "@/components/developer-profile/ProfileForm";
+
+async function getJson(path, signal) {
+  const response = await fetch(path, { method: "GET", signal });
+  const contentType = response.headers.get("content-type") || "";
+  const payload = contentType.includes("application/json")
+    ? await response.json()
+    : await response.text();
+
+  if (!response.ok) {
+    const message =
+      typeof payload === "string"
+        ? payload
+        : payload?.message || payload?.error || "Request failed.";
+    throw new Error(message);
+  }
+
+  return payload;
+}
+
+async function postFormData(path, formData) {
+  const response = await fetch(path, {
+    method: "POST",
+    body: formData,
+  });
+
+  const contentType = response.headers.get("content-type") || "";
+  const payload = contentType.includes("application/json")
+    ? await response.json()
+    : await response.text();
+
+  if (!response.ok) {
+    const message =
+      typeof payload === "string"
+        ? payload
+        : payload?.message || payload?.error || "Request failed.";
+    throw new Error(message);
+  }
+
+  return payload;
+}
 
 export default function DeveloperCreateProfilePage() {
   const router = useRouter();
@@ -17,6 +61,14 @@ export default function DeveloperCreateProfilePage() {
       ? params.locale
       : defaultLocale;
   const [isReady, setIsReady] = useState(false);
+  const [formData, setFormData] = useState({
+    countries: [],
+    jobTypes: [],
+    expertiseLevels: [],
+    expertises: [],
+  });
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
 
   useEffect(() => {
     const role = getStoredRole();
@@ -29,8 +81,66 @@ export default function DeveloperCreateProfilePage() {
       router.replace(`/${locale}`);
       return;
     }
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsReady(true);
   }, [locale, router]);
+
+  useEffect(() => {
+    if (!isReady) {
+      return;
+    }
+
+    let isActive = true;
+    const controller = new AbortController();
+
+    async function loadFormData() {
+      setIsLoading(true);
+      setLoadError("");
+
+      try {
+        const [
+          countriesResponse,
+          jobTypesResponse,
+          expertiseLevelsResponse,
+          expertisesResponse,
+        ] = await Promise.all([
+          getJson("/api/countries", controller.signal),
+          getJson("/api/job-type", controller.signal),
+          getJson("/api/expertise-level", controller.signal),
+          getJson("/api/expertise/index-nav", controller.signal),
+        ]);
+
+        if (!isActive) {
+          return;
+        }
+
+        setFormData({
+          countries: normalizeCountries(countriesResponse),
+          jobTypes: normalizeJobTypes(jobTypesResponse),
+          expertiseLevels: normalizeExpertiseLevels(expertiseLevelsResponse),
+          expertises: normalizeExpertiseIndexNav(expertisesResponse),
+        });
+      } catch (error) {
+        if (!isActive) {
+          return;
+        }
+        setLoadError(
+          error?.message || t("developer.profile.update.loadError")
+        );
+      } finally {
+        if (isActive) {
+          setIsLoading(false);
+        }
+      }
+    }
+
+    loadFormData();
+
+    return () => {
+      isActive = false;
+      controller.abort();
+    };
+  }, [isReady, t]);
 
   if (!isReady) {
     return (
@@ -101,7 +211,14 @@ export default function DeveloperCreateProfilePage() {
             </aside>
 
             <div className="space-y-6 rounded-3xl border border-[#398141]/12 bg-white/80 p-6 shadow-[0_20px_60px_rgba(15,26,20,0.08)] backdrop-blur">
-              <DeveloperCreateProfileForm />
+              <ProfileForm
+                formData={formData}
+                isLoading={isLoading}
+                loadError={loadError}
+                onSubmitProfile={(payload) =>
+                  postFormData("/api/developer/store", payload)
+                }
+              />
             </div>
           </div>
         </div>

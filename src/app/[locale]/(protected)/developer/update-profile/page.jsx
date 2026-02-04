@@ -7,11 +7,54 @@ import {
   getStoredProfileComplete,
   getStoredRole,
 } from "@/lib/auth/auth-storage";
-import { buildDeveloperProfilePrefill } from "@/lib/developer/profile-utils";
-import { fetchDeveloperProfile } from "@/api-client/developer-profile";
+import { normalizeDeveloperProfile } from "@/lib/normalize/developer-show";
+import { normalizeCountries } from "@/lib/normalize/countries";
+import { normalizeJobTypes } from "@/lib/normalize/job-type";
+import { normalizeExpertiseLevels } from "@/lib/normalize/expertise-level";
+import { normalizeExpertiseIndexNav } from "@/lib/normalize/expertise-index-nav";
 import { useTranslations } from "@/providers/TranslationProvider";
-import Navbar from "@/components/navigation/Navbar";
-import DeveloperCreateProfileForm from "@/components/form/DeveloperCreateProfileForm";
+import Navbar from "@/components/site-nav/Navbar";
+import ProfileForm from "@/components/developer-profile/ProfileForm";
+
+async function getJson(path) {
+  const response = await fetch(path, { method: "GET" });
+  const contentType = response.headers.get("content-type") || "";
+  const payload = contentType.includes("application/json")
+    ? await response.json()
+    : await response.text();
+
+  if (!response.ok) {
+    const message =
+      typeof payload === "string"
+        ? payload
+        : payload?.message || payload?.error || "Request failed.";
+    throw new Error(message);
+  }
+
+  return payload;
+}
+
+async function postFormData(path, formData) {
+  const response = await fetch(path, {
+    method: "POST",
+    body: formData,
+  });
+
+  const contentType = response.headers.get("content-type") || "";
+  const payload = contentType.includes("application/json")
+    ? await response.json()
+    : await response.text();
+
+  if (!response.ok) {
+    const message =
+      typeof payload === "string"
+        ? payload
+        : payload?.message || payload?.error || "Request failed.";
+    throw new Error(message);
+  }
+
+  return payload;
+}
 
 export default function DeveloperUpdateProfilePage() {
   const router = useRouter();
@@ -29,6 +72,12 @@ export default function DeveloperUpdateProfilePage() {
     selectedExpertiseIds: [],
     selectedTechnologies: {},
     cvUrl: "",
+  });
+  const [formData, setFormData] = useState({
+    countries: [],
+    jobTypes: [],
+    expertiseLevels: [],
+    expertises: [],
   });
 
   useEffect(() => {
@@ -48,16 +97,46 @@ export default function DeveloperUpdateProfilePage() {
       setLoadError("");
 
       try {
-        const response = await fetchDeveloperProfile(locale);
+        const [
+          response,
+          countriesResponse,
+          jobTypesResponse,
+          expertiseLevelsResponse,
+          expertisesResponse,
+        ] = await Promise.all([
+          getJson("/api/developer/show"),
+          getJson("/api/countries"),
+          getJson("/api/job-type"),
+          getJson("/api/expertise-level"),
+          getJson("/api/expertise/index-nav"),
+        ]);
         if (!isActive) {
           return;
         }
-        const data = response?.data?.data ?? response?.data ?? response ?? {};
-        const cvUrl = Array.isArray(data?.media_files)
-          ? data.media_files[0]?.url || ""
-          : "";
-        const prefillData = buildDeveloperProfilePrefill(data);
-        setPrefill({ ...prefillData, cvUrl });
+        const profile = normalizeDeveloperProfile(response);
+        setFormData({
+          countries: normalizeCountries(countriesResponse),
+          jobTypes: normalizeJobTypes(jobTypesResponse),
+          expertiseLevels: normalizeExpertiseLevels(expertiseLevelsResponse),
+          expertises: normalizeExpertiseIndexNav(expertisesResponse),
+        });
+        setPrefill({
+          values: {
+            first_name: profile.firstName,
+            last_name: profile.lastName,
+            job_title: profile.jobTitle,
+            expertise_level: profile.expertiseLevel,
+            country_id: profile.countryId,
+            city: profile.city,
+            job_type: profile.jobType,
+            github: profile.github,
+            linkedin: profile.linkedin,
+            portfolio: profile.portfolio,
+          },
+          selectedExpertiseIds: [],
+          selectedTechnologies: {},
+          cvUrl: profile.cvUrl || "",
+        });
       } catch (error) {
         if (!isActive) {
           return;
@@ -78,7 +157,7 @@ export default function DeveloperUpdateProfilePage() {
     return () => {
       isActive = false;
     };
-  }, [locale, router]);
+  }, [locale, router, t]);
 
   if (!isReady || isLoading) {
     return (
@@ -154,13 +233,19 @@ export default function DeveloperUpdateProfilePage() {
                   {loadError}
                 </div>
               ) : (
-                <DeveloperCreateProfileForm
+                <ProfileForm
                   mode="update"
                   initialValues={prefill.values}
                   initialExpertiseIds={prefill.selectedExpertiseIds}
                   initialTechnologies={prefill.selectedTechnologies}
                   existingCvUrl={prefill.cvUrl}
                   isCvRequired={false}
+                  formData={formData}
+                  isLoading={isLoading}
+                  loadError={loadError}
+                  onSubmitProfile={(payload) =>
+                    postFormData("/api/developer/update", payload)
+                  }
                 />
               )}
             </div>

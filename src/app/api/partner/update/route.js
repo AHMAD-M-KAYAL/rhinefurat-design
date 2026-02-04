@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { proxyPost } from "@/api-client/api-proxy";
+import { proxyPost } from "@/app/api-client/api-proxy";
 
 export const runtime = "nodejs";
 

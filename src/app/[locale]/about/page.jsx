@@ -1,4 +1,4 @@
-import NavigationPageLayout from "@/components/pages/NavigationPageLayout";
+import NavigationPageLayout from "@/components/page-layouts/NavigationPageLayout";
 import { locales } from "@/lib/i18n/config";
 import { getServerTranslations } from "@/lib/i18n/server-translations";
 
