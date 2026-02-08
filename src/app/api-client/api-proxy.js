@@ -40,6 +40,9 @@ export async function proxyPost(request, endpoint) {
     headers["Content-Type"] = requestContentType;
   }
 
+  headers["Accept"] = "application/json";
+  headers["X-Requested-With"] = "XMLHttpRequest";
+
   const response = await fetch(buildUrl(endpoint), {
     method: "POST",
     headers,
@@ -58,7 +61,6 @@ export async function proxyGet(request, endpoint) {
   const headers = {};
   const acceptLanguage = request.headers.get("accept-language");
   const authorization = request.headers.get("authorization");
-  const accept = request.headers.get("accept");
   const cookieToken = request.cookies?.get("auth_token")?.value;
 
   if (acceptLanguage) {
@@ -71,7 +73,8 @@ export async function proxyGet(request, endpoint) {
     headers["Authorization"] = `Bearer ${cookieToken}`;
   }
 
-  headers["Accept"] = accept || "application/json";
+  headers["Accept"] = "application/json";
+  headers["X-Requested-With"] = "XMLHttpRequest";
 
   const response = await fetch(buildUrl(endpoint), {
     method: "GET",

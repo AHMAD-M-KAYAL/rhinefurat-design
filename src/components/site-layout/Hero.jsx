@@ -1,13 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo } from "react";
 import { useTranslations } from "@/providers/TranslationProvider";
 import useReducedMotion from "@/hooks/useReducedMotion";
 import useTypingText from "@/hooks/useTypingText";
 
 export default function Hero({ title, description }) {
-  const { locale, t } = useTranslations();
+  const { t } = useTranslations();
   const prefersReducedMotion = useReducedMotion();
   const headline = t("hero.headlineStart");
   const eyebrow = t("hero.eyebrow");
@@ -25,8 +24,8 @@ export default function Hero({ title, description }) {
         ? [value]
         : [];
     const cleaned = list.filter(Boolean).filter((word) => word !== "hero.typedPhrases");
-    return cleaned;
-  }, [locale, t]);
+    return cleaned.slice(0, 1);
+  }, [t]);
 
   const typedText = useTypingText(typedPhrases, prefersReducedMotion);
   const displayText = typedText || typedPhrases[0] || "";
@@ -68,16 +67,6 @@ export default function Hero({ title, description }) {
           <p className="hero-fade-up-delay-2 mt-6 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base">
             {heroDescription}
           </p>
-
-          <div className="hero-fade-up-delay-3 mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Link
-              href={`/${locale}#contact`}
-              className="w-full rounded-full bg-[#398141] px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-[#398141]/25 transition hover:bg-[#398141]/90 sm:w-auto sm:text-base"
-            >
-              {t("hero.MakeAppointment")}
-            </Link>
- 
-          </div>
         </div>
       </div>
     </section>

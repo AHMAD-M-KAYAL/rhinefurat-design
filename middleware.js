@@ -17,6 +17,21 @@ export function middleware(request) {
     return NextResponse.next();
   }
 
+  if (pathname === "/appointment" || pathname === "/appointment/") {
+    const requestHeaders = new Headers(request.headers);
+    requestHeaders.set("x-locale", defaultLocale);
+    requestHeaders.set("x-dir", getDirection(defaultLocale));
+
+    const rewriteUrl = request.nextUrl.clone();
+    rewriteUrl.pathname = `/${defaultLocale}/appointment`;
+
+    return NextResponse.rewrite(rewriteUrl, {
+      request: {
+        headers: requestHeaders,
+      },
+    });
+  }
+
   const pathnameLocale = locales.find(
     (locale) =>
       pathname === `/${locale}` || pathname.startsWith(`/${locale}/`)

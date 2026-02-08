@@ -164,7 +164,7 @@ export default function MobileMenu({
                                   </svg>
                                 </summary>
                                 <div className="mt-3 space-y-2 text-sm text-slate-600 ps-4">
-                                  {item.href ? (
+                                  {item.href && item.key !== "services" ? (
                                     <Link
                                       href={item.href}
                                       className="block w-full rounded-lg px-2 py-2 text-start font-semibold text-slate-700 transition hover:bg-[#398141]/10 hover:text-[#398141]"
@@ -178,12 +178,15 @@ export default function MobileMenu({
                                       typeof child?.title === 'string' && child.title.trim()
                                         ? child.title.trim()
                                         : t(`nav.${item.key}Menu.${child?.key}`);
-                                    const technologies = Array.isArray(child?.technology)
-                                      ? child.technology.filter(
+                                    const technologiesSource = Array.isArray(child?.technologies)
+                                      ? child.technologies
+                                      : Array.isArray(child?.technology)
+                                        ? child.technology
+                                        : [];
+                                    const technologies = technologiesSource.filter(
                                           (tech) =>
                                             typeof tech?.title === 'string' && tech.title.trim()
-                                        )
-                                      : [];
+                                        );
                                     const childKey =
                                       child?.id ?? child?.slug ?? child?.title ?? child?.key ?? index;
 

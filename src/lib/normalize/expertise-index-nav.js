@@ -1,10 +1,16 @@
 export function normalizeExpertiseIndexNav(response) {
-  const items = response.data;
+  const items = Array.isArray(response.data)
+    ? response.data
+    : Object.values(response.data || {});
+
   return items.map((item) => ({
     id: item.id,
     slug: item.slug,
     title: item.title,
-    technologies: item.technology.map((tech) => ({
+    technologies: (Array.isArray(item.technology)
+      ? item.technology
+      : Object.values(item.technology || {})
+    ).map((tech) => ({
       id: tech.id,
       slug: tech.slug,
       title: tech.title,

@@ -1,38 +1,56 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   clearProfileNotice,
   getProfileNotice,
 } from "@/lib/auth/auth-storage";
+
+const APPOINTMENT_SUCCESS_MESSAGE = "Your appointment has been saved successfully.";
+
+function clearAppointmentNoticeQueryParam() {
+  const query = new URLSearchParams(window.location.search);
+  query.delete("appointment_notice");
+  const nextSearch = query.toString();
+  const nextUrl = `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ""}${window.location.hash}`;
+  window.history.replaceState({}, "", nextUrl);
+}
 
 export default function ProfileNoticeBanner() {
   const [notice, setNotice] = useState("");
   const [isVisible, setIsVisible] = useState(false);
   const [isLeaving, setIsLeaving] = useState(false);
 
-  const durationMs = 3000;
+  const durationMs = 3600;
   const leaveMs = 220;
-  const position = useMemo(
-    () => ({
-      enter: "translate-x-6 opacity-0 scale-[0.98]",
-      idle: "translate-x-0 opacity-100 scale-100",
-      leave: "translate-x-6 opacity-0 scale-[0.98]",
-    }),
-    []
-  );
 
   useEffect(() => {
-    const storedNotice = getProfileNotice();
-    if (storedNotice) {
-      setNotice(storedNotice);
-      clearProfileNotice();
-      setIsVisible(true);
-    }
+    const frameId = window.requestAnimationFrame(() => {
+      const query = new URLSearchParams(window.location.search);
+      const appointmentNotice = query.get("appointment_notice");
+
+      if (appointmentNotice === "success") {
+        setNotice(APPOINTMENT_SUCCESS_MESSAGE);
+        setIsVisible(true);
+        clearAppointmentNoticeQueryParam();
+        return;
+      }
+
+      const storedNotice = getProfileNotice();
+      if (storedNotice) {
+        clearProfileNotice();
+        setNotice(storedNotice);
+        setIsVisible(true);
+      }
+    });
+
+    return () => {
+      window.cancelAnimationFrame(frameId);
+    };
   }, []);
 
   useEffect(() => {
-    if (!notice) {
+    if (!notice || isLeaving) {
       return;
     }
 
@@ -40,34 +58,43 @@ export default function ProfileNoticeBanner() {
       setIsLeaving(true);
     }, durationMs);
 
+    return () => clearTimeout(hideTimer);
+  }, [durationMs, isLeaving, notice]);
+
+  useEffect(() => {
+    if (!isLeaving) {
+      return;
+    }
+
     const cleanupTimer = setTimeout(() => {
       setIsVisible(false);
       setIsLeaving(false);
       setNotice("");
-    }, durationMs + leaveMs);
+    }, leaveMs);
 
     return () => {
-      clearTimeout(hideTimer);
       clearTimeout(cleanupTimer);
     };
-  }, [notice]);
+  }, [isLeaving, leaveMs]);
 
   if (!notice || !isVisible) {
     return null;
   }
 
   return (
-    <div className="fixed right-5 top-24 z-[60] w-[min(360px,92vw)]">
+    <div className="fixed right-3 top-24 z-[60] w-[min(540px,95vw)]">
       <div
-        className={`rounded-2xl border border-emerald-200 bg-white/95 px-4 py-3 text-sm text-emerald-900 shadow-[0_14px_35px_rgba(15,26,20,0.18)] backdrop-blur transition duration-200 ${
-          isLeaving ? position.leave : position.idle
+        className={`rounded-[1.45rem] border border-[#96e7d8] bg-[#f2f4ef]/95 px-5 py-4 text-sm text-emerald-900 shadow-[0_16px_36px_rgba(36,74,39,0.16)] backdrop-blur transition duration-200 ${
+          isLeaving
+            ? "translate-y-2 opacity-0 scale-[0.99]"
+            : "translate-x-0 opacity-100 scale-100"
         }`}
       >
-        <div className="flex items-start gap-3">
-          <span className="mt-0.5 inline-flex h-9 w-9 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+        <div className="flex items-start gap-4">
+          <span className="mt-0.5 inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#b9ebd2] text-[#068658]">
             <svg
-              width="18"
-              height="18"
+              width="22"
+              height="22"
               viewBox="0 0 24 24"
               fill="none"
               aria-hidden="true"
@@ -82,10 +109,12 @@ export default function ProfileNoticeBanner() {
             </svg>
           </span>
           <div className="flex-1">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-500">
+            <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#00b36d]">
               Success
             </p>
-            <p className="mt-1 text-sm text-slate-700">{notice}</p>
+            <p className="mt-1 text-[1.125rem] leading-[1.45] text-slate-700">
+              {notice}
+            </p>
           </div>
           <button
             type="button"
@@ -94,8 +123,8 @@ export default function ProfileNoticeBanner() {
             onClick={() => setIsLeaving(true)}
           >
             <svg
-              width="16"
-              height="16"
+              width="21"
+              height="21"
               viewBox="0 0 24 24"
               fill="none"
               aria-hidden="true"
@@ -115,9 +144,9 @@ export default function ProfileNoticeBanner() {
             </svg>
           </button>
         </div>
-        <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-emerald-100">
+        <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-[#c6e8d6]">
           <div
-            className="h-full w-full origin-left rounded-full bg-emerald-500"
+            className="h-full w-full origin-left rounded-full bg-[#17b86f]"
             style={{ animation: `notice-progress ${durationMs}ms linear` }}
           />
         </div>

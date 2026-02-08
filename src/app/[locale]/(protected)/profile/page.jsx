@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { Dialog, Transition } from "@headlessui/react";
@@ -34,29 +34,6 @@ async function postJsonAllowError(path, body) {
     : await response.text();
 }
 
-async function postJson(path, body) {
-  const response = await fetch(path, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body ?? {}),
-  });
-
-  const contentType = response.headers.get("content-type") || "";
-  const payload = contentType.includes("application/json")
-    ? await response.json()
-    : await response.text();
-
-  if (!response.ok) {
-    const message =
-      typeof payload === "string"
-        ? payload
-        : payload?.message || payload?.error || "Request failed.";
-    throw new Error(message);
-  }
-
-  return payload;
-}
-
 export default function ProfilePage() {
   const router = useRouter();
   const { t } = useTranslations();
@@ -67,11 +44,6 @@ export default function ProfilePage() {
       : defaultLocale;
   const buildLocalePath = useLocalePath();
   const [isLoggingOut, setIsLoggingOut] = useState(false);
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [deleteError, setDeleteError] = useState("");
-  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
-  const [deleteConfirmation, setDeleteConfirmation] = useState("");
-  const deleteInputRef = useRef(null);
   const [isLogoutDialogOpen, setIsLogoutDialogOpen] = useState(false);
   const [canEdit, setCanEdit] = useState(false);
   const [isProfileComplete, setIsProfileComplete] = useState(true);
@@ -131,9 +103,6 @@ export default function ProfilePage() {
   const profileActionSubtitle = isProfileComplete
     ? t("settings.profile.actionSubtitle")
     : t("settings.profile.completeSubtitle");
-  const canDelete = role === "developer" && isProfileComplete;
-  const normalizedDeleteConfirmation = deleteConfirmation.trim().toUpperCase();
-  const isDeleteConfirmationValid = normalizedDeleteConfirmation === "CONFIRM";
 
   const handleLogout = async () => {
     setIsLoggingOut(true);
@@ -161,44 +130,6 @@ export default function ProfilePage() {
       return;
     }
     setIsLogoutDialogOpen(false);
-  };
-
-  const openDeleteDialog = () => {
-    if (!canDelete || isDeleting) {
-      return;
-    }
-    setDeleteError("");
-    setDeleteConfirmation("");
-    setIsDeleteDialogOpen(true);
-  };
-
-  const closeDeleteDialog = () => {
-    if (isDeleting) {
-      return;
-    }
-    setIsDeleteDialogOpen(false);
-    setDeleteConfirmation("");
-  };
-
-  const handleDeleteProfile = async () => {
-    if (!canEdit || isDeleting || !isDeleteConfirmationValid) {
-      return;
-    }
-
-    setDeleteError("");
-    setIsDeleting(true);
-    try {
-      await postJson("/api/developer/delete", {});
-      clearAuthStorage();
-      setIsDeleteDialogOpen(false);
-      router.push(`/${locale}`);
-    } catch (error) {
-      setDeleteError(
-        error?.message || t("settings.security.deleteFailed")
-      );
-    } finally {
-      setIsDeleting(false);
-    }
   };
 
   return (
@@ -379,61 +310,6 @@ export default function ProfilePage() {
                     </span>
                   </span>
                 </button>
-                <button
-                  type="button"
-                  className="flex w-full items-center justify-between rounded-2xl border border-rose-300 bg-rose-100 px-4 py-4 text-sm font-semibold text-rose-700 shadow-sm transition hover:border-rose-400 hover:text-rose-800 disabled:cursor-not-allowed disabled:opacity-60"
-                  onClick={openDeleteDialog}
-                  disabled={!canDelete || isDeleting}
-                >
-                  <span className="flex items-center gap-3">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-rose-200 bg-white text-rose-600">
-                      <svg
-                        width="18"
-                        height="18"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M3 6h18"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                        />
-                        <path
-                          d="M8 6V4h8v2"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                        />
-                        <path
-                          d="M6 6l1 14h10l1-14"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                        />
-                      </svg>
-                    </span>
-                    <span className="text-start">
-                      <span className="block text-sm font-semibold">
-                        {isDeleting
-                          ? t("settings.security.deletingProfile")
-                          : t("settings.security.deleteProfile")}
-                      </span>
-                      <span className="block text-xs text-rose-500">
-                        {t("settings.security.deleteProfileHint")}
-                      </span>
-                    </span>
-                  </span>
-                </button>
-                {!canDelete && canEdit && (
-                  <p className="text-xs text-slate-500">
-                    {t("settings.security.deleteUnavailable")}
-                  </p>
-                )}
-                {deleteError && !isDeleteDialogOpen && (
-                  <p className="text-xs text-rose-500">{deleteError}</p>
-                )}
               </section>
             </div>
 
@@ -513,125 +389,6 @@ export default function ProfilePage() {
           </div>
         </div>
       </main>
-
-      <Transition show={isDeleteDialogOpen} as={Fragment}>
-        <Dialog
-          as="div"
-          className="relative z-50"
-          onClose={closeDeleteDialog}
-          initialFocus={deleteInputRef}
-        >
-          <Transition.Child
-            as={Fragment}
-            enter="ease-out duration-200"
-            enterFrom="opacity-0"
-            enterTo="opacity-100"
-            leave="ease-in duration-150"
-            leaveFrom="opacity-100"
-            leaveTo="opacity-0"
-          >
-            <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm" />
-          </Transition.Child>
-
-          <div className="fixed inset-0 z-50 overflow-y-auto">
-            <div className="flex min-h-full items-center justify-center p-4">
-              <Transition.Child
-                as={Fragment}
-                enter="ease-out duration-200"
-                enterFrom="opacity-0 translate-y-2 scale-95"
-                enterTo="opacity-100 translate-y-0 scale-100"
-                leave="ease-in duration-150"
-                leaveFrom="opacity-100 translate-y-0 scale-100"
-                leaveTo="opacity-0 translate-y-2 scale-95"
-              >
-                <Dialog.Panel className="w-full max-w-md rounded-3xl border border-rose-200/80 bg-white p-6 shadow-[0_25px_60px_rgba(15,26,20,0.2)]">
-                  <div className="flex items-start gap-4">
-                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-rose-200 bg-rose-50 text-rose-600">
-                      <svg
-                        width="22"
-                        height="22"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M3 6h18"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                        />
-                        <path
-                          d="M8 6V4h8v2"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                        />
-                        <path
-                          d="M6 6l1 14h10l1-14"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                        />
-                      </svg>
-                    </span>
-                    <div className="flex-1">
-                      <Dialog.Title className="text-lg font-semibold text-slate-900">
-                        {t("settings.security.deleteDialogTitle")}
-                      </Dialog.Title>
-                      <Dialog.Description className="mt-2 text-sm text-slate-600">
-                        {t("settings.security.deleteDialogDescription")}
-                      </Dialog.Description>
-                    </div>
-                  </div>
-
-                  <div className="mt-5">
-                    <label className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
-                      {t("settings.security.deleteDialogInputLabel")}
-                    </label>
-                    <input
-                      ref={deleteInputRef}
-                      type="text"
-                      value={deleteConfirmation}
-                      onChange={(event) => setDeleteConfirmation(event.target.value)}
-                      placeholder={t("settings.security.deleteDialogPlaceholder")}
-                      className="mt-2 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-800 shadow-sm transition focus:border-rose-300 focus:outline-none focus:ring-2 focus:ring-rose-200"
-                      disabled={isDeleting}
-                      autoComplete="off"
-                    />
-                    <p className="mt-2 text-xs text-slate-500">
-                      {t("settings.security.deleteDialogHint")}
-                    </p>
-                    {deleteError && (
-                      <p className="mt-2 text-xs text-rose-500">{deleteError}</p>
-                    )}
-                  </div>
-
-                  <div className="mt-6 grid gap-2 sm:grid-cols-2">
-                    <button
-                      type="button"
-                      className="inline-flex w-full items-center justify-center rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-slate-300 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-60"
-                      onClick={closeDeleteDialog}
-                      disabled={isDeleting}
-                    >
-                      {t("settings.security.deleteDialogCancel")}
-                    </button>
-                    <button
-                      type="button"
-                      className="inline-flex w-full items-center justify-center rounded-2xl border border-rose-200 bg-rose-500 px-4 py-3 text-sm font-semibold text-white shadow-md shadow-rose-200/50 transition hover:bg-rose-600 disabled:cursor-not-allowed disabled:opacity-60"
-                      onClick={handleDeleteProfile}
-                      disabled={!isDeleteConfirmationValid || isDeleting}
-                    >
-                      {isDeleting
-                        ? t("settings.security.deletingProfile")
-                        : t("settings.security.deleteDialogConfirm")}
-                    </button>
-                  </div>
-                </Dialog.Panel>
-              </Transition.Child>
-            </div>
-          </div>
-        </Dialog>
-      </Transition>
 
       <Transition show={isLogoutDialogOpen} as={Fragment}>
         <Dialog

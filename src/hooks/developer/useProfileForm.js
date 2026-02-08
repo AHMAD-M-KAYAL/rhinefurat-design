@@ -2,7 +2,11 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useParams, useRouter } from "next/navigation";
 import { defaultLocale, isSupportedLocale } from "@/lib/i18n/config";
-import { setProfileNotice } from "@/lib/auth/auth-storage";
+import {
+  getStoredUser,
+  setProfileNotice,
+  setStoredUser,
+} from "@/lib/auth/auth-storage";
 import { useTranslations } from "@/providers/TranslationProvider";
 import { buildExpertisesPayload } from "@/lib/developer/profile-utils";
 
@@ -206,6 +210,13 @@ export function useProfileForm({
         throw new Error(t("developer.profile.form.errors.create"));
       }
       await onSubmitProfile(formDataPayload, { mode });
+
+      const storedUser = getStoredUser();
+      setStoredUser({
+        ...(storedUser && typeof storedUser === "object" ? storedUser : {}),
+        is_profile_complete: true,
+      });
+
       setSubmitSuccess(true);
       setProfileNotice(t("auth.profile.successNotice"));
       router.replace(`/${locale}`);

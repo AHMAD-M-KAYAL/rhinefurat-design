@@ -14,12 +14,7 @@ function toPathSegment(value) {
     return "";
   }
 
-  return encodeURIComponent(
-    raw
-      .toLowerCase()
-      .replace(/[^a-z0-9\s-]/g, "")
-      .replace(/\s+/g, "-")
-  );
+  return encodeURIComponent(raw);
 }
 
 function buildHref(locale, path) {
@@ -34,15 +29,21 @@ function buildChildHref(locale, section, child) {
   return segment ? buildHref(locale, `${section}/${segment}`) : buildHref(locale, section);
 }
 
-export function buildNavItems(locale, expertiseChildren = []) {
+export function buildNavItems(
+  locale,
+  expertiseChildren = [],
+  serviceChildren = []
+) {
   return [
     {
       key: "services",
       href: buildHref(locale, "services"),
-      children: PLACEHOLDER_CHILDREN.map((child) => ({
-        ...child,
-        href: buildChildHref(locale, "services", child),
-      })),
+      children: serviceChildren.length
+        ? serviceChildren.map((child) => ({
+            ...child,
+            href: buildChildHref(locale, "services", child),
+          }))
+        : null,
     },
     {
       key: "expertise",

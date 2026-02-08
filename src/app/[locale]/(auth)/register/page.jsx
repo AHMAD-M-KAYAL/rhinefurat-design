@@ -37,11 +37,38 @@ async function postJson(path, body) {
     : await response.text();
 
   if (!response.ok) {
+    const fieldErrors =
+      payload &&
+      typeof payload === "object" &&
+      payload.data &&
+      typeof payload.data === "object"
+        ? Object.fromEntries(
+            Object.entries(payload.data)
+              .map(([field, value]) => {
+                if (Array.isArray(value) && value.length > 0) {
+                  return [field, String(value[0])];
+                }
+                if (typeof value === "string" && value) {
+                  return [field, value];
+                }
+                return null;
+              })
+              .filter(Boolean)
+          )
+        : {};
+
+    const firstFieldMessage = Object.values(fieldErrors)[0];
     const message =
       typeof payload === "string"
         ? payload
-        : payload?.message || payload?.error || "Request failed.";
-    throw new Error(message);
+        : firstFieldMessage ||
+          payload?.message ||
+          payload?.error ||
+          "Request failed.";
+
+    const error = new Error(message);
+    error.fieldErrors = fieldErrors;
+    throw error;
   }
 
   return payload;

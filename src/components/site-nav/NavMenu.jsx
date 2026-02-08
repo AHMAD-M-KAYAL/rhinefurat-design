@@ -10,7 +10,7 @@ import useDisclosure from "@/hooks/useDisclosure";
 
 export default function NavMenu({ item }) {
   const { t, locale } = useTranslations();
-  const { isOpen, toggle, close } = useDisclosure(false);
+  const { isOpen, open, toggle, close } = useDisclosure(false);
   const menuRef = useRef(null);
   const direction = getDirection(locale);
   const submenuAlignClass =
@@ -22,7 +22,12 @@ export default function NavMenu({ item }) {
   useClickOutside(menuRef, close, isOpen);
 
   return (
-    <div ref={menuRef} className="relative">
+    <div
+      ref={menuRef}
+      className="relative"
+      onMouseEnter={open}
+      onMouseLeave={close}
+    >
       <div className="flex items-center gap-2 text-slate-700">
         <Link
           href={item?.href || "#"}

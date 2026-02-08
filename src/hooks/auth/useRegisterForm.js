@@ -87,6 +87,45 @@ export function useRegisterForm({
             .includes(countryQuery.trim().toLowerCase())
         );
 
+  const assignServerFieldErrors = (fieldErrors) => {
+    if (!fieldErrors || typeof fieldErrors !== "object") {
+      return false;
+    }
+
+    const allowedFields = new Set([
+      "email",
+      "password",
+      "phone_number",
+      "country_name",
+      "role",
+    ]);
+    const aliases = {
+      country: "country_name",
+    };
+
+    let hasInlineError = false;
+
+    Object.entries(fieldErrors).forEach(([rawField, rawMessage]) => {
+      const field = aliases[rawField] || rawField;
+      if (!allowedFields.has(field)) {
+        return;
+      }
+
+      const message = String(rawMessage || "").trim();
+      if (!message) {
+        return;
+      }
+
+      setError(field, {
+        type: "server",
+        message,
+      });
+      hasInlineError = true;
+    });
+
+    return hasInlineError;
+  };
+
   const resolveDialDigits = () => {
     if (!countryNameValue) {
       return "";
@@ -240,6 +279,9 @@ export function useRegisterForm({
       setPendingEmail(values.email);
       router.push(`/${locale}/verify-otp`);
     } catch (error) {
+      if (assignServerFieldErrors(error?.fieldErrors)) {
+        return;
+      }
       setServerError(error?.message || t("auth.register.errors.default"));
     }
   };

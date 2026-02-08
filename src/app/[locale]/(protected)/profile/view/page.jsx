@@ -6,16 +6,23 @@ import { useParams, useRouter } from "next/navigation";
 import Navbar from "@/components/site-nav/Navbar";
 import { useTranslations } from "@/providers/TranslationProvider";
 import { defaultLocale, isSupportedLocale } from "@/lib/i18n/config";
-import { getLoginPath, getStoredRole, getStoredUser } from "@/lib/auth/auth-storage";
+import {
+  getLoginPath,
+  getStoredRole,
+  getStoredUser,
+  getToken,
+} from "@/lib/auth/auth-storage";
 import { normalizeCompanyProfile } from "@/lib/normalize/company-show";
 import { normalizeDeveloperProfile } from "@/lib/normalize/developer-show";
 import { normalizePartnerProfile } from "@/lib/normalize/partner-show";
 
 async function getJson(path, signal) {
+  const token = getToken();
   const response = await fetch(path, {
     method: "GET",
     signal,
     credentials: "include",
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
   });
   const contentType = response.headers.get("content-type") || "";
   const payload = contentType.includes("application/json")

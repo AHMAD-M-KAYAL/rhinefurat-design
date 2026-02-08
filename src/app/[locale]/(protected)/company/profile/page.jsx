@@ -3,7 +3,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { defaultLocale, isSupportedLocale } from "@/lib/i18n/config";
-import { getStoredProfileComplete, getStoredRole } from "@/lib/auth/auth-storage";
+import {
+  getStoredProfileComplete,
+  getStoredRole,
+  getToken,
+} from "@/lib/auth/auth-storage";
 import { normalizeCompanyProfile } from "@/lib/normalize/company-show";
 import { normalizeCompanyFormData } from "@/lib/normalize/company.normalize";
 import { useTranslations } from "@/providers/TranslationProvider";
@@ -11,10 +15,12 @@ import Navbar from "@/components/site-nav/Navbar";
 import CompanyProfileForm from "@/components/company-profile/CompanyProfileForm";
 
 async function getJson(path, signal) {
+  const token = getToken();
   const response = await fetch(path, {
     method: "GET",
     signal,
     credentials: "include",
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
   });
   const contentType = response.headers.get("content-type") || "";
   const payload = contentType.includes("application/json")
@@ -33,9 +39,13 @@ async function getJson(path, signal) {
 }
 
 async function postJson(path, body) {
+  const token = getToken();
   const response = await fetch(path, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
     body: JSON.stringify(body),
     credentials: "include",
   });

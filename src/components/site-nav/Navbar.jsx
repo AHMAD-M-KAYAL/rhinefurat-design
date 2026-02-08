@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useState, useCallback } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useTranslations } from "@/providers/TranslationProvider";
+import { useNavData } from "@/providers/NavDataProvider";
 import { buildNavItems } from "@/data/navigation";
 import { getDirection } from "@/lib/i18n/config";
-import { normalizeExpertiseIndexNav } from "@/lib/normalize/expertise-index-nav";
 import {
   AUTH_EVENT,
   getToken,
@@ -17,117 +17,52 @@ import NavMenu from "./NavMenu";
 import LanguageSwitcher from "./LanguageSwitcher";
 import MobileMenu from "./MobileMenu";
 
-let expertiseCache = null;
-let expertiseInflight = null;
-
-async function getJson(path, signal) {
-  const response = await fetch(path, { method: "GET", signal });
-  const contentType = response.headers.get("content-type") || "";
-  const payload = contentType.includes("application/json")
-    ? await response.json()
-    : await response.text();
-
-  if (!response.ok) {
-    const message =
-      typeof payload === "string"
-        ? payload
-        : payload?.message || payload?.error || "Request failed.";
-    throw new Error(message);
+function subscribeAuthState(onStoreChange) {
+  if (typeof window === "undefined") {
+    return () => {};
   }
 
-  return payload;
+  const handler = () => onStoreChange();
+  window.addEventListener("storage", handler);
+  window.addEventListener(AUTH_EVENT, handler);
+
+  return () => {
+    window.removeEventListener("storage", handler);
+    window.removeEventListener(AUTH_EVENT, handler);
+  };
 }
 
-export default function Navbar({ expertiseItems }) {
+function getAuthSnapshot() {
+  const token = getToken();
+  return Boolean(token && !isTokenExpired(token));
+}
+
+function getAuthServerSnapshot() {
+  return false;
+}
+
+export default function Navbar({ expertiseItems, serviceItems }) {
   const { locale, t } = useTranslations();
+  const { expertiseItems: navExpertiseItems, serviceItems: navServiceItems } =
+    useNavData();
   const direction = getDirection(locale);
-  const [hasToken, setHasToken] = useState(false);
-  const [expertiseItemsState, setExpertiseItemsState] = useState(() =>
-    Array.isArray(expertiseItems) ? expertiseItems : []
+  const hasToken = useSyncExternalStore(
+    subscribeAuthState,
+    getAuthSnapshot,
+    getAuthServerSnapshot
+  );
+  const expertiseItemsState = useMemo(
+    () => (Array.isArray(expertiseItems) ? expertiseItems : navExpertiseItems),
+    [expertiseItems, navExpertiseItems]
+  );
+  const serviceItemsState = useMemo(
+    () => (Array.isArray(serviceItems) ? serviceItems : navServiceItems),
+    [serviceItems, navServiceItems]
   );
   const navItems = useMemo(
-    () => buildNavItems(locale, expertiseItemsState),
-    [expertiseItemsState, locale]
+    () => buildNavItems(locale, expertiseItemsState, serviceItemsState),
+    [expertiseItemsState, locale, serviceItemsState]
   );
-
-  const syncAuthState = useCallback(() => {
-    const token = getToken();
-
-    if (!token) {
-      setHasToken(false);
-      return;
-    }
-
-    if (isTokenExpired(token)) {
-      setHasToken(false);
-      return;
-    }
-
-    setHasToken(true);
-  }, []);
-
-  useEffect(() => {
-    syncAuthState();
-
-    if (typeof window === "undefined") {
-      return undefined;
-    }
-
-    window.addEventListener("storage", syncAuthState);
-    window.addEventListener(AUTH_EVENT, syncAuthState);
-
-    return () => {
-      window.removeEventListener("storage", syncAuthState);
-      window.removeEventListener(AUTH_EVENT, syncAuthState);
-    };
-  }, [syncAuthState]);
-
-  useEffect(() => {
-    const initialItems = Array.isArray(expertiseItems) ? expertiseItems : null;
-    if (initialItems && initialItems.length > 0) {
-      setExpertiseItemsState(initialItems);
-      return;
-    }
-
-    if (expertiseCache) {
-      setExpertiseItemsState(expertiseCache);
-      return;
-    }
-
-    let isActive = true;
-    const controller = new AbortController();
-
-    if (!expertiseInflight) {
-      expertiseInflight = getJson("/api/expertise/index-nav", controller.signal)
-        .then((response) => normalizeExpertiseIndexNav(response))
-        .then((items) => {
-          expertiseCache = items;
-          return items;
-        })
-        .finally(() => {
-          expertiseInflight = null;
-        });
-    }
-
-    expertiseInflight
-      .then((items) => {
-        if (!isActive) {
-          return;
-        }
-        setExpertiseItemsState(items);
-      })
-      .catch(() => {
-        if (!isActive) {
-          return;
-        }
-        setExpertiseItemsState([]);
-      });
-
-    return () => {
-      isActive = false;
-      controller.abort();
-    };
-  }, [expertiseItems]);
 
   return (
     <header
