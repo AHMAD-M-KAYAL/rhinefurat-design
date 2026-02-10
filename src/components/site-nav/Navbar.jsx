@@ -67,55 +67,55 @@ export default function Navbar({ expertiseItems, serviceItems }) {
   return (
     <header
       dir={direction}
-      className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 text-slate-900 shadow-sm backdrop-blur supports-[backdrop-filter]:bg-white/80"
+      className="sticky top-0 z-50 border-b border-border bg-background/95 text-foreground backdrop-blur-md supports-[backdrop-filter]:bg-background/80"
     >
-      <div className="mx-auto flex max-w-6xl items-center gap-6 px-5 py-4">
-        <Link href={`/${locale}`} className="flex items-center gap-3">
+      <div className="mx-auto flex max-w-7xl items-center gap-8 px-6 py-3.5">
+        <Link href={`/${locale}`} className="flex shrink-0 items-center gap-2.5">
           <Image
             src="/logo.svg"
             alt="RhineFurat"
-            width={40}
-            height={40}
-            className="h-10 w-10"
+            width={36}
+            height={36}
+            className="h-9 w-9"
             priority
           />
-          <span className="text-2xl font-semibold tracking-tight">
+          <span className="text-lg font-semibold tracking-tight text-foreground">
             RhineFurat
           </span>
         </Link>
 
-        <nav className="hidden flex-1 items-center justify-center gap-6 text-sm font-medium lg:flex">
+        <nav className="hidden flex-1 items-center justify-center gap-1 text-sm font-medium lg:flex">
+          {navItems.map((item) =>
+            item.children ? (
+              <NavMenu key={item.key} item={item} />
+            ) : (
+              <NavLink key={item.key} href={item.href || "#"}>
+                {t(`nav.${item.key}`)}
+              </NavLink>
+            )
+          )}
+        </nav>
+
+        <div className="ms-auto flex items-center gap-2">
+          <LanguageSwitcher />
           <Link
             href={`/${locale}#contact`}
-            className="rounded-full border border-[#398141]/20 bg-[#398141]/10 px-4 py-2 text-xs font-semibold text-[#2f6a35] transition hover:bg-[#398141]/15 sm:px-5 sm:text-sm"
+            className="hidden rounded-lg border border-border px-4 py-2 text-sm font-medium text-foreground transition hover:border-primary/30 hover:bg-primary-light lg:inline-flex"
           >
             {t("nav.contact")}
           </Link>
-            {navItems.map((item) =>
-              item.children ? (
-                <NavMenu key={item.key} item={item} />
-              ) : (
-                <NavLink key={item.key} href={item.href || "#"}>
-                  {t(`nav.${item.key}`)}
-                </NavLink>
-              )
-            )}
-        </nav>
-
-        <div className="ms-auto flex items-center gap-3">
-          <LanguageSwitcher />
-          <div className="hidden items-center gap-2 sm:flex">
+          <div className="hidden items-center lg:flex">
             {hasToken ? (
               <Link
                 href={`/${locale}/profile`}
-                className="hidden rounded-full bg-[#398141] px-4 py-2 text-xs font-semibold text-white shadow-md shadow-[#398141]/20 transition hover:bg-[#398141]/90 lg:inline-flex sm:px-5 sm:text-sm"
+                className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white transition hover:bg-primary-dark"
               >
                 {t("nav.settings")}
               </Link>
             ) : (
               <Link
                 href={`/${locale}/login`}
-                className="rounded-full bg-[#398141] px-4 py-2 text-xs font-semibold text-white shadow-md shadow-[#398141]/20 transition hover:bg-[#398141]/90 sm:px-5 sm:text-sm"
+                className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white transition hover:bg-primary-dark"
               >
                 {t("auth.nav.login")}
               </Link>

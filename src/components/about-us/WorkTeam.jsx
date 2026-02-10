@@ -1,9 +1,9 @@
 export default function WorkTeam({ items }) {
   return (
-    <section className="bg-white px-5 pb-20 pt-16 text-slate-900">
-      <div className="mx-auto w-full max-w-6xl">
-        <div className="mb-8 max-w-2xl">
-          <h2 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+    <section className="bg-background px-6 pb-20 pt-16 text-foreground sm:pb-28">
+      <div className="mx-auto w-full max-w-7xl">
+        <div className="mb-10 max-w-2xl">
+          <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
             Work Team
           </h2>
         </div>
@@ -12,7 +12,7 @@ export default function WorkTeam({ items }) {
           {items.map((member, index) => (
             <article
               key={`${member.name}-${index}`}
-              className="overflow-hidden rounded-2xl border border-[#398141]/20 bg-[linear-gradient(165deg,#f7fbf7_0%,#ffffff_100%)]"
+              className="overflow-hidden rounded-2xl border border-border bg-muted"
             >
               {member.image ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -23,12 +23,12 @@ export default function WorkTeam({ items }) {
                 />
               ) : null}
 
-              <div className="space-y-3 p-6">
-                <h3 className="text-xl font-semibold text-slate-900">{member.name}</h3>
-                <p className="text-sm leading-7 text-slate-600">{member.description}</p>
+              <div className="space-y-2 p-6">
+                <h3 className="text-lg font-semibold text-foreground">{member.name}</h3>
+                <p className="text-sm leading-relaxed text-foreground/60">{member.description}</p>
                 <a
                   href={`mailto:${member.email}`}
-                  className="block text-sm font-medium text-[#2f6a35] hover:text-[#244f29]"
+                  className="block text-sm font-medium text-primary hover:text-primary-dark"
                 >
                   {member.email}
                 </a>
@@ -37,7 +37,7 @@ export default function WorkTeam({ items }) {
                     href={member.linkedin}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex rounded-full border border-[#398141]/30 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-[#2f6a35] transition hover:border-[#398141]/60 hover:bg-[#398141]/10"
+                    className="inline-flex rounded-lg border border-border px-3.5 py-1.5 text-xs font-medium text-primary transition hover:border-primary/30 hover:bg-primary-light"
                   >
                     LinkedIn
                   </a>

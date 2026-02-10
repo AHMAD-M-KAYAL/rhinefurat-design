@@ -32,20 +32,22 @@ export default function LanguageSwitcher({
     <div ref={switcherRef} className={wrapperClass}>
       <button
         onClick={toggle}
-        className={`flex list-none items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-800 shadow-sm transition hover:border-[#398141]/40 ${buttonClassName}`}
+        className={`flex list-none items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-2 text-sm font-medium text-foreground/80 transition hover:border-primary/30 hover:bg-muted ${buttonClassName}`}
       >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="text-foreground/50">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10A15.3 15.3 0 0 1 12 2Z" stroke="currentColor" strokeWidth="1.5" />
+        </svg>
         <span>{localeLabels[locale]}</span>
-        <span className="text-slate-500">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path
-              d="m6 9 6 6 6-6"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="text-foreground/40">
+          <path
+            d="m6 9 6 6 6-6"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
       </button>
       <AnimatePresence>
         {isOpen && (
@@ -54,13 +56,13 @@ export default function LanguageSwitcher({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
-            className="absolute end-0 z-50 mt-2 w-48 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl"
+            className="absolute end-0 z-50 mt-2 w-44 rounded-xl border border-border bg-background p-1.5 shadow-lg shadow-foreground/5"
           >
             {locales.map((value) => (
               <Link
                 key={value}
                 href={buildLocalePath(value)}
-                className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-slate-700 transition hover:bg-[#f7f700]/30 hover:text-[#398141]"
+                className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-foreground/80 transition hover:bg-primary-light hover:text-primary"
               >
                 <span>{localeLabels[value]}</span>
               </Link>

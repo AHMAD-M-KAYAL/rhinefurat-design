@@ -38,18 +38,18 @@ export default async function ServiceDetailPage({ params }) {
     <SharedLayout hero={hero}>
       <ServiceHowWorkSection items={howWorkItems} />
       <ServiceAfterProgressSection items={afterProgressItems} />
-      <section className="bg-[linear-gradient(180deg,#ffffff_0%,#f7faf7_100%)] pb-16 pt-6">
-        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-center gap-3 px-5 text-center">
+      <section className="bg-muted pb-16 pt-8">
+        <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-center gap-3 px-6 text-center">
           <AppointmentAccessButton
             locale={resolvedParams.locale}
-            className="inline-flex items-center justify-center rounded-full bg-[#398141] px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-[#398141]/20 transition hover:bg-[#2f6a35] sm:text-base"
+            className="inline-flex items-center justify-center rounded-lg bg-primary px-7 py-3 text-sm font-medium text-white transition hover:bg-primary-dark"
           >
             Add Appointment
           </AppointmentAccessButton>
           {shouldShowMarketScanButton ? (
             <MarketScanAccessButton
               locale={resolvedParams.locale}
-              className="inline-flex items-center justify-center rounded-full border border-[#398141]/30 bg-white px-7 py-3 text-sm font-semibold text-[#2f6a35] shadow-sm transition hover:border-[#398141]/45 hover:bg-[#398141]/5 sm:text-base"
+              className="inline-flex items-center justify-center rounded-lg border border-border bg-background px-7 py-3 text-sm font-medium text-foreground transition hover:border-primary/30 hover:bg-primary-light"
             >
               Market Scan Request
             </MarketScanAccessButton>
