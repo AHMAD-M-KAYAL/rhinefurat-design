@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Next.js i18n starter",
-  description: "Next.js app with Tailwind, React Query, React Hook Form, and nl/en/ar locales.",
+  title: "RhineFurat - Remote Development Teams",
+  description: "RhineFurat assembles vetted, cross-border development teams that integrate into your workflow and deliver from day one.",
 };
 
 export default async function RootLayout({ children }) {

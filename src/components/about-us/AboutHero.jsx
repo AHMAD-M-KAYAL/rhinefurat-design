@@ -1,21 +1,18 @@
 export default function AboutHero({ title, description, image }) {
   return (
-    <section className="bg-[linear-gradient(140deg,#ffffff_0%,#f7faf7_45%,#eef7ef_100%)] px-5 pb-16 pt-14 text-slate-900 sm:pb-20 sm:pt-18">
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[1.05fr_1fr]">
+    <section className="bg-muted px-6 pb-16 pt-14 text-foreground sm:pb-20">
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
         <div className="space-y-5">
-          <h1
-            className="text-3xl font-semibold leading-tight tracking-tight text-slate-900 sm:text-5xl"
-            style={{ fontFamily: '"Palatino Linotype", "Book Antiqua", Palatino, serif' }}
-          >
+          <h1 className="text-balance text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl">
             {title}
           </h1>
-          <p className="text-base leading-8 text-slate-600 sm:text-lg">
+          <p className="text-base leading-relaxed text-foreground/60 sm:text-lg">
             {description}
           </p>
         </div>
 
         {image ? (
-          <div className="overflow-hidden rounded-[1.75rem] border border-[#398141]/15 bg-white shadow-lg shadow-[#398141]/10">
+          <div className="overflow-hidden rounded-2xl border border-border bg-background">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={image}

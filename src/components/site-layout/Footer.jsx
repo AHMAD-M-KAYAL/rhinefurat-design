@@ -35,24 +35,24 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="border-t border-slate-200 bg-white text-slate-700">
-      <div className="mx-auto max-w-6xl px-5 py-12">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+    <footer className="border-t border-border bg-foreground text-background">
+      <div className="mx-auto max-w-7xl px-6 py-16">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">
-            <h2 className="text-2xl font-semibold tracking-tight">
-              RhineFurat<span className="text-[#f7f700]">.</span>
+            <h2 className="text-lg font-semibold tracking-tight text-background">
+              RhineFurat<span className="text-accent">.</span>
             </h2>
-            <p className="text-sm leading-7 text-slate-600">{t("footer.aboutBody")}</p>
+            <p className="text-sm leading-relaxed text-background/60">{t("footer.aboutBody")}</p>
           </div>
 
           <div>
-            <h3 className="text-lg font-semibold">{t("footer.quickLinksTitle")}</h3>
-            <ul className="mt-4 space-y-3 text-sm text-slate-600">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-background/80">{t("footer.quickLinksTitle")}</h3>
+            <ul className="mt-4 space-y-3 text-sm text-background/60">
               {quickLinks.map((item) => (
                 <li key={item.key}>
                   <Link
                     href={`${baseHref}${item.href}`}
-                    className="transition hover:text-[#398141]"
+                    className="transition hover:text-background"
                   >
                     {t(`footer.links.${item.key}`)}
                   </Link>
@@ -62,14 +62,14 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-lg font-semibold">{t("footer.contactTitle")}</h3>
-            <ul className="mt-4 space-y-3 text-sm text-slate-600">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-background/80">{t("footer.contactTitle")}</h3>
+            <ul className="mt-4 space-y-3 text-sm text-background/60">
               <li>{t("footer.addressLine1")}</li>
               <li>{t("footer.addressLine2")}</li>
               <li>
                 <a
                   href={`mailto:${t("footer.email")}`}
-                  className="text-[#398141] transition hover:text-[#398141]/80"
+                  className="text-accent transition hover:text-accent/80"
                 >
                   {t("footer.email")}
                 </a>
@@ -78,24 +78,24 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-lg font-semibold">{t("footer.reviewsTitle")}</h3>
-            <div className="mt-4 space-y-4 text-sm text-slate-600">
-              <div className="rounded-2xl border border-slate-200 bg-white px-4 py-4 shadow-sm">
-                <p className="text-sm font-semibold text-slate-900">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-background/80">{t("footer.reviewsTitle")}</h3>
+            <div className="mt-4 space-y-3">
+              <div className="rounded-xl border border-background/10 bg-background/5 px-4 py-3.5">
+                <p className="text-sm font-semibold text-background">
                   {t("footer.reviewGoogleTitle")}
                 </p>
-                <div className="mt-2 flex items-center gap-1 text-[#f7f700]">
+                <div className="mt-2 flex items-center gap-0.5 text-accent">
                   {starIcons}
                 </div>
-                <p className="mt-2 text-xs text-slate-500">
+                <p className="mt-1.5 text-xs text-background/50">
                   {t("footer.reviewGoogleCount")}
                 </p>
               </div>
-              <div className="rounded-2xl border border-slate-200 bg-white px-4 py-4 shadow-sm">
-                <p className="text-2xl font-semibold text-slate-900">
+              <div className="rounded-xl border border-background/10 bg-background/5 px-4 py-3.5">
+                <p className="text-2xl font-bold text-background">
                   {t("footer.reviewClutchScore")}
                 </p>
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-0.5 text-xs text-background/50">
                   {t("footer.reviewClutchLabel")}
                 </p>
               </div>
@@ -103,20 +103,20 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-slate-200 pt-6">
-          <div className="flex flex-col gap-4 text-sm text-slate-600 md:flex-row md:items-center md:justify-between">
-            <div className="flex flex-wrap gap-4">
+        <div className="mt-12 border-t border-background/10 pt-6">
+          <div className="flex flex-col gap-4 text-sm text-background/50 md:flex-row md:items-center md:justify-between">
+            <div className="flex flex-wrap gap-6">
               {legalLinks.map((item) => (
                 <Link
                   key={item.key}
                   href={`${baseHref}${item.href}`}
-                  className="transition hover:text-[#398141]"
+                  className="transition hover:text-background/80"
                 >
                   {t(item.labelKey)}
                 </Link>
               ))}
             </div>
-            <p className="text-slate-500">{t("footer.copyright")}</p>
+            <p>{t("footer.copyright")}</p>
           </div>
         </div>
       </div>

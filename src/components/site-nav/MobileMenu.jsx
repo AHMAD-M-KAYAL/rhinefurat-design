@@ -29,11 +29,11 @@ export default function MobileMenu({
       <button
         type="button"
         onClick={open}
-        className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white p-2 text-slate-700 shadow-sm transition hover:border-[#398141]/40 hover:text-[#398141]"
+        className="inline-flex items-center justify-center rounded-lg border border-border p-2 text-foreground/70 transition hover:border-primary/30 hover:bg-muted hover:text-primary"
         aria-label={t("nav.openMenu")}
       >
         <svg
-          className="h-6 w-6"
+          className="h-5 w-5"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -62,7 +62,7 @@ export default function MobileMenu({
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >
-            <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm" />
+            <div className="fixed inset-0 bg-foreground/30 backdrop-blur-sm" />
           </Transition.Child>
 
           <div className="fixed inset-0 overflow-hidden">
@@ -82,8 +82,8 @@ export default function MobileMenu({
                   <Dialog.Panel
                     className={`pointer-events-auto w-screen max-w-sm overflow-hidden ${panelSideClass}`}
                   >
-                    <div className="flex h-full flex-col bg-[linear-gradient(180deg,_#f7faf7_0%,_#ffffff_35%)] shadow-2xl">
-                      <div className="border-b border-slate-200/80 bg-white/95 px-4 pb-4 pt-5 backdrop-blur sm:px-6 supports-[backdrop-filter]:bg-white/85">
+                    <div className="flex h-full flex-col bg-background shadow-2xl">
+                      <div className="border-b border-border px-4 pb-4 pt-5 sm:px-6">
                         <div
                           className={`flex items-start justify-between ${isRtl ? "flex-row-reverse" : "flex-row"}`}
                         >
@@ -100,10 +100,10 @@ export default function MobileMenu({
                               className="h-9 w-9"
                             />
                             <div>
-                              <p className="text-lg font-semibold tracking-tight text-slate-900">
+                              <p className="text-base font-semibold tracking-tight text-foreground">
                                 RhineFurat
                               </p>
-                              <p className="text-xs text-slate-500">
+                              <p className="text-xs text-foreground/50">
                                 {t('nav.services')}
                               </p>
                             </div>
@@ -111,7 +111,7 @@ export default function MobileMenu({
                           <div className={`flex h-7 items-center ${isRtl ? "ml-3" : "mr-3"}`}>
                             <button
                               type="button"
-                              className="rounded-full border border-slate-200 bg-white p-2 text-slate-600 shadow-sm transition hover:border-[#398141]/40 hover:text-[#398141]"
+                              className="rounded-lg border border-border p-2 text-foreground/60 transition hover:border-primary/30 hover:bg-muted hover:text-primary"
                               onClick={close}
                               aria-label={t("nav.closeMenu")}
                             >
@@ -137,14 +137,14 @@ export default function MobileMenu({
                       </div>
 
                       <div className="flex-1 overflow-y-auto px-6 pb-6 pt-5">
-                        <nav className="space-y-3 text-sm font-medium">
+                        <nav className="space-y-2 text-sm font-medium">
                           {navItems.map((item) =>
                             item.children ? (
                               <details
                                 key={item.key}
-                                className="group rounded-2xl border border-slate-200/80 bg-white/90 px-4 py-3 shadow-sm transition hover:border-[#398141]/30"
+                                className="group rounded-xl border border-border px-4 py-3 transition hover:border-primary/30"
                               >
-                                <summary className="flex cursor-pointer list-none items-center justify-between text-slate-800">
+                                <summary className="flex cursor-pointer list-none items-center justify-between text-foreground">
                                   <span>{t(`nav.${item.key}`)}</span>
                                   <svg
                                     width="14"
@@ -163,11 +163,11 @@ export default function MobileMenu({
                                     />
                                   </svg>
                                 </summary>
-                                <div className="mt-3 space-y-2 text-sm text-slate-600 ps-4">
+                                <div className="mt-3 space-y-1 text-sm text-foreground/70 ps-4">
                                   {item.href && item.key !== "services" ? (
                                     <Link
                                       href={item.href}
-                                      className="block w-full rounded-lg px-2 py-2 text-start font-semibold text-slate-700 transition hover:bg-[#398141]/10 hover:text-[#398141]"
+                                      className="block w-full rounded-lg px-2 py-2 text-start font-semibold text-foreground transition hover:bg-primary-light hover:text-primary"
                                       onClick={close}
                                     >
                                       {`${overviewLabel} ${t(`nav.${item.key}`)}`.trim()}
@@ -194,13 +194,13 @@ export default function MobileMenu({
                                       <div key={childKey}>
                                         <Link
                                           href={child?.href || item?.href || "#"}
-                                          className="block w-full rounded-lg px-2 py-2 text-start transition hover:bg-[#398141]/10 hover:text-[#398141]"
+                                          className="block w-full rounded-lg px-2 py-2 text-start transition hover:bg-primary-light hover:text-primary"
                                           onClick={close}
                                         >
                                           {label}
                                         </Link>
                                         {technologies.length ? (
-                                          <ul className="mt-1 space-y-1 ps-4 text-xs text-slate-500">
+                                          <ul className="mt-1 space-y-1 ps-4 text-xs text-foreground/50">
                                             {technologies.map((tech, techIndex) => {
                                               const techKey =
                                                 tech?.id ?? tech?.slug ?? tech?.title ?? techIndex;
@@ -217,7 +217,7 @@ export default function MobileMenu({
                               <Link
                                 key={item.key}
                                 href={item.href || "#"}
-                                className="flex items-center justify-between rounded-2xl border border-slate-200/80 bg-white/90 px-4 py-3 text-slate-800 shadow-sm transition hover:border-[#398141]/40 hover:text-[#398141]"
+                                className="flex items-center justify-between rounded-xl border border-border px-4 py-3 text-foreground transition hover:border-primary/30 hover:text-primary"
                                 onClick={close}
                               >
                                 {t(`nav.${item.key}`)}
@@ -228,35 +228,33 @@ export default function MobileMenu({
 
                       </div>
 
-                      <div className="border-t border-slate-200/80 bg-white/90 px-6 py-5">
-                        <Link
-                          href={`/${locale}#contact`}
-                          className="mb-4 inline-flex w-full items-center justify-center rounded-full bg-[#398141] px-5 py-3 text-sm font-semibold text-white shadow-md shadow-[#398141]/25 transition hover:bg-[#2f6a35]"
-                          onClick={close}
-                        >
-                          {t("nav.contact")}
-                        </Link>
-                        {hasToken ? (
-                          <div className="mb-4 grid gap-2">
+                      <div className="border-t border-border px-6 py-5">
+                        <div className="flex flex-col gap-2">
+                          <Link
+                            href={`/${locale}#contact`}
+                            className="inline-flex w-full items-center justify-center rounded-lg border border-border px-5 py-2.5 text-sm font-medium text-foreground transition hover:border-primary/30 hover:bg-primary-light"
+                            onClick={close}
+                          >
+                            {t("nav.contact")}
+                          </Link>
+                          {hasToken ? (
                             <Link
                               href={`/${locale}/profile`}
-                              className="inline-flex w-full items-center justify-center rounded-full bg-[#398141] px-5 py-3 text-sm font-semibold text-white shadow-md shadow-[#398141]/20 transition hover:bg-[#398141]/90"
+                              className="inline-flex w-full items-center justify-center rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-white transition hover:bg-primary-dark"
                               onClick={close}
                             >
                               {t("nav.settings")}
                             </Link>
-                          </div>
-                        ) : (
-                          <div className="mb-4 grid gap-2">
+                          ) : (
                             <Link
                               href={`/${locale}/login`}
-                              className="inline-flex w-full items-center justify-center rounded-full bg-[#398141] px-5 py-3 text-sm font-semibold text-white shadow-md shadow-[#398141]/20 transition hover:bg-[#398141]/90"
+                              className="inline-flex w-full items-center justify-center rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-white transition hover:bg-primary-dark"
                               onClick={close}
                             >
                               {t("auth.nav.login")}
                             </Link>
-                          </div>
-                        )}
+                          )}
+                        </div>
                       </div>
                     </div>
                   </Dialog.Panel>

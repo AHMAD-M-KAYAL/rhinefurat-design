@@ -178,48 +178,48 @@ export default function LoginForm({ onSubmitLogin }) {
 
   return (
     <form className="space-y-5" onSubmit={handleSubmit(onSubmit)}>
-      <div>
-        <label className="text-sm font-medium text-emerald-900">
+      <div className="space-y-2">
+        <label className="text-sm font-medium text-foreground/70">
           {t("auth.login.fields.email.label")}
         </label>
         <input
-          className="mt-2 w-full rounded-2xl border border-black/10 px-4 py-3 text-sm text-emerald-950 shadow-sm outline-none transition focus:border-emerald-500"
+          className="w-full rounded-xl border border-border px-4 py-3 text-sm text-foreground outline-none transition placeholder:text-foreground/40 focus:border-primary focus:ring-2 focus:ring-primary/20"
           placeholder={t("auth.login.fields.email.placeholder")}
           type="email"
           {...register("email")}
         />
         {errors.email && (
-          <p className="mt-2 text-xs text-rose-500">
+          <p className="text-xs text-rose-500">
             {resolveFieldError(errors.email)}
           </p>
         )}
       </div>
 
-      <div>
-        <label className="text-sm font-medium text-emerald-900">
+      <div className="space-y-2">
+        <label className="text-sm font-medium text-foreground/70">
           {t("auth.login.fields.password.label")}
         </label>
         <input
-          className="mt-2 w-full rounded-2xl border border-black/10 px-4 py-3 text-sm text-emerald-950 shadow-sm outline-none transition focus:border-emerald-500"
+          className="w-full rounded-xl border border-border px-4 py-3 text-sm text-foreground outline-none transition placeholder:text-foreground/40 focus:border-primary focus:ring-2 focus:ring-primary/20"
           placeholder={t("auth.login.fields.password.placeholder")}
           type="password"
           {...register("password")}
         />
         {errors.password && (
-          <p className="mt-2 text-xs text-rose-500">
+          <p className="text-xs text-rose-500">
             {resolveFieldError(errors.password)}
           </p>
         )}
       </div>
 
       {serverError && (
-        <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-600">
+        <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-600">
           {serverError}
         </div>
       )}
 
       <button
-        className="w-full rounded-2xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-600/20 transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-60"
+        className="w-full rounded-xl bg-primary px-4 py-3 text-sm font-medium text-white transition hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-60"
         type="submit"
         disabled={isSubmitting}
       >
@@ -228,10 +228,10 @@ export default function LoginForm({ onSubmitLogin }) {
           : t("auth.login.actions.signIn")}
       </button>
 
-      <div className="text-center text-xs text-emerald-900/60">
+      <div className="text-center text-sm text-foreground/50">
         {t("auth.login.actions.newHere")}{" "}
         <button
-          className="font-semibold text-emerald-700 hover:text-emerald-800"
+          className="font-medium text-primary hover:text-primary-dark"
           type="button"
           onClick={() => router.push(`/${locale}/register`)}
         >
