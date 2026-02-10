@@ -57,11 +57,7 @@ export function buildNavItems(
     },
     {
       key: "about",
-      href: buildHref(locale, "about"),
-      children: PLACEHOLDER_CHILDREN.map((child) => ({
-        ...child,
-        href: buildChildHref(locale, "about", child),
-      })),
+      href: buildHref(locale, "about-us"),
     },
     {
       key: "resources",
